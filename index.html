@@ -1292,9 +1292,7 @@ if (!localStorage.getItem('luna_changelog_v3')) {
     localStorage.setItem('luna_changelog_v3', '1');
   }, 2000);
 }
-// LO-FI MUSIC - multiple tracks
-// LO-FI MUSIC - multiple tracks with selector
-const TRACKS = [
+const LOFI_TRACKS = [
   { name: 'rainy day 🌧️', url: 'https://cdn.pixabay.com/audio/2022/05/27/audio_1808fbf07a.mp3' },
   { name: 'focus mode 🎯', url: 'https://cdn.pixabay.com/audio/2022/08/04/audio_2dde668d05.mp3' },
   { name: 'lofi vibes 🎵', url: 'https://cdn.pixabay.com/audio/2022/10/25/audio_946f8a8b01.mp3' },
@@ -1302,146 +1300,31 @@ const TRACKS = [
   { name: 'chill hop 🎧', url: 'https://cdn.pixabay.com/audio/2022/01/20/audio_d0c6ff1bcc.mp3' },
   { name: 'late night 🌃', url: 'https://cdn.pixabay.com/audio/2022/03/15/audio_8cb27a5c27.mp3' },
 ];
-let trackIndex = 0;
-const musicBtn = document.getElementById('musicBtn');
-const lofiAudio = document.getElementById('lofiAudio');
-let musicPlaying = false;
-// Create track picker popup
-const trackPicker = document.createElement('div');
-trackPicker.style.cssText = `
-  position:fixed; top:68px; right:20px; z-index:9999;
-  background:#080812; border:1px solid rgba(112,144,255,0.2);
-  border-radius:10px; padding:8px; min-width:180px;
-  box-shadow:0 8px 32px rgba(0,0,0,0.5); display:none;
-  font-family:'Space Grotesk',sans-serif;
-`;
-trackPicker.innerHTML = `
-  <div style="font-family:'Space Mono',monospace;font-size:9px;color:#606880;letter-spacing:2px;text-transform:uppercase;padding:4px 8px 8px;">// pick a vibe</div>
-  ${TRACKS.map((t,i) => `
-    <button onclick="selectTrack(${i})" id="trackBtn${i}" style="
-      display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;
-      border-radius:6px;border:none;background:transparent;color:#d0d8f0;
-      font-size:13px;cursor:pointer;text-align:left;transition:all 0.15s;
-      font-family:'Space Grotesk',sans-serif;
-    " onmouseover="this.style.background='rgba(112,144,255,0.1)'"
-       onmouseout="this.style.background=trackIndex===${i}&&musicPlaying?'rgba(112,144,255,0.15)':'transparent'">
-      <span id="trackIcon${i}" style="font-size:14px;">  </span>
-      <span>${t.name}</span>
-    </button>
-  `).join('')}
-  <div style="border-top:1px solid rgba(255,255,255,0.06);margin-top:4px;padding-top:4px;">
-    <button onclick="stopMusic()" style="
-      display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;
-      border-radius:6px;border:none;background:transparent;color:#606880;
-      font-size:13px;cursor:pointer;text-align:left;transition:all 0.15s;
-      font-family:'Space Grotesk',sans-serif;
-    " onmouseover="this.style.background='rgba(255,80,80,0.1)';this.style.color='#ff6060'"
-       onmouseout="this.style.background='transparent';this.style.color='#606880'">
-      <span style="font-size:14px;">⏹</span>
-      <span>stop music</span>
-    </button>
-    <button onclick="openPopularMusic()" style="
-      display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;
-      border-radius:6px;border:none;background:transparent;color:#606880;
-      font-size:13px;cursor:pointer;text-align:left;transition:all 0.15s;
-      font-family:'Space Grotesk',sans-serif;
-    " onmouseover="this.style.background='rgba(112,144,255,0.1)';this.style.color='#a0b8ff'"
-       onmouseout="this.style.background='transparent';this.style.color='#606880'">
-      <span style="font-size:14px;">🌐</span>
-      <span>popular music ↗</span>
-    </button>
-  </div>
-`;
+const CHRISTMAS_TRACKS = [
+  {name:'Jingle Bells (Calm)',url:'https://commons.wikimedia.org/wiki/Special:FilePath/Jingle_Bells_(Calm)_(ISRC_USUAN1100188).mp3'},
+  {name:'Jingle Bells',url:'https://commons.wikimedia.org/wiki/Special:FilePath/Jingle_Bells_(ISRC_USUAN1100187).mp3'},
+  {name:'It Came Upon a Midnight Clear',url:'https://commons.wikimedia.org/wiki/Special:FilePath/It_Came_Upon_a_Midnight_Clear_(ISRC_USUAN1100191).mp3'},
+  {name:'Oh Holy Night',url:'https://commons.wikimedia.org/wiki/Special:FilePath/Oh_Holy_Night_(ISRC_USUAN1100127).mp3'},
+  {name:'Oh, Little Town of Bethlehem',url:'https://commons.wikimedia.org/wiki/Special:FilePath/Oh,_Little_Town_of_Bethlehem_(ISRC_USUAN1100307).mp3'}
+];
+const musicBtn=document.getElementById('musicBtn'), lofiAudio=document.getElementById('lofiAudio');
+lofiAudio.loop=false; lofiAudio.volume=.3; lofiAudio.preload='none';
+let trackIndex=0, musicPlaying=false, shuffleMusic=false, TRACKS=[];
+const trackPicker=document.createElement('div');
+trackPicker.style.cssText='position:fixed;top:76px;right:12px;z-index:9999;width:min(310px,calc(100vw - 24px));padding:16px;background:var(--bg2);border:1px solid var(--border);border-radius:16px;box-shadow:0 12px 40px #0008;display:none;color:var(--text)';
+trackPicker.innerHTML=`<div id="musicHeading" style="font-weight:700;color:var(--moon);margin-bottom:12px"></div><select id="musicSelect" aria-label="Choose song" style="width:100%;padding:10px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px"></select><div style="display:flex;gap:6px;margin:12px 0;flex-wrap:wrap"><button class="btn-sec" id="musicPrev">⏮</button><button class="btn-main" id="musicPlay">Play</button><button class="btn-sec" id="musicNext">⏭</button><button class="btn-sec" id="musicShuffle">Shuffle off</button></div><label style="font-size:12px">Volume <input id="musicVolume" type="range" min="0" max="1" step=".01" value=".3" style="width:100%;accent-color:var(--accent2)"></label><div id="musicStatus" style="font-size:12px;margin:8px 0;color:var(--muted)" aria-live="polite"></div><div id="musicCredits" style="font-size:10px;color:var(--muted)">Christmas recordings: Kevin MacLeod (incompetech.com), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. <a href="https://commons.wikimedia.org/wiki/Category:Audio_files_of_Christmas_carols" target="_blank" rel="noopener">Source</a>.</div>`;
 document.body.appendChild(trackPicker);
-function openPopularMusic() {
-  const w = window.open('', '_blank');
-  if (!w) { window.location.href = 'browse.html'; return; }
-  w.document.write(`<!DOCTYPE html><html><head><title>New Tab</title>
-  <style>
-*{margin:0;padding:0}
-html,body{width:100%;height:100%;overflow:hidden}
-iframe{width:100%;height:100%;border:none}
-</style>
-  </head><body><iframe src="https://jsdelivr.b-cdn.net/npm/opiumbest/index.svg" allow="autoplay;fullscreen;encrypted-media" allowfullscreen></iframe></body></html>`);
-  w.document.close();
-  trackPicker.style.display = 'none';
-}
-function stopMusic() {
-  const audio = window.lofiAudio || document.getElementById('lofiAudio');
-  if (audio) { audio.pause(); audio.src = ''; }
-  musicBtn.textContent = '🎵';
-  musicBtn.style.color = '';
-  musicPlaying = false;
-  updateTrackUI();
-  trackPicker.style.display = 'none';
-}
-function selectTrack(idx) {
-  trackIndex = idx;
-  // Remove old audio element and create fresh one
-  const old = document.getElementById('lofiAudio');
-  if (old) old.remove();
-  const audio = document.createElement('audio');
-  audio.id = 'lofiAudio';
-  audio.loop = true;
-  audio.volume = 0.3;
-  document.body.appendChild(audio);
-  // Reassign reference
-  window.lofiAudio = audio;
-  audio.src = TRACKS[idx].url;
-  audio.onerror = () => {
-    const icon = document.getElementById(`trackIcon${idx}`);
-    if (icon) icon.textContent = '✗';
-    musicBtn.textContent = '🎵';
-    musicBtn.style.color = '';
-    musicPlaying = false;
-  };
-  audio.play().then(() => {
-    musicPlaying = true;
-    musicBtn.textContent = '🔊';
-    musicBtn.style.color = '#7090ff';
-    updateTrackUI();
-  }).catch(() => {
-    const icon = document.getElementById(`trackIcon${idx}`);
-    if (icon) icon.textContent = '✗';
-    musicBtn.textContent = '🎵';
-    musicBtn.style.color = '';
-    musicPlaying = false;
-  });
-  trackPicker.style.display = 'none';
-  updateTrackUI();
-}
-function updateTrackUI() {
-  TRACKS.forEach((_, i) => {
-    const icon = document.getElementById(`trackIcon${i}`);
-    const btn = document.getElementById(`trackBtn${i}`);
-    if (icon) icon.textContent = i === trackIndex && musicPlaying ? '▶' : '  ';
-    if (btn) btn.style.background = i === trackIndex ? 'rgba(112,144,255,0.15)' : 'transparent';
-  });
-}
-function loadTrack(idx) {
-  trackIndex = ((idx % TRACKS.length) + TRACKS.length) % TRACKS.length;
-  lofiAudio.src = TRACKS[trackIndex].url;
-  if (musicPlaying) lofiAudio.play().catch(() => {});
-  updateTrackUI();
-}
-loadTrack(0);
-musicBtn.addEventListener('click', () => {
-  if (trackPicker.style.display === 'none') {
-    trackPicker.style.display = 'block';
-  } else {
-    trackPicker.style.display = 'none';
-  }
-});
-// Close picker when clicking outside
-document.addEventListener('click', e => {
-  if (!e.target.closest('#musicBtn') && !e.target.closest(trackPicker.tagName + '[style]')) {
-    trackPicker.style.display = 'none';
-  }
-});
-musicBtn.addEventListener('contextmenu', e => {
-  e.preventDefault();
-  loadTrack(trackIndex + 1);
-});
+const ms=id=>document.getElementById(id);
+function syncMusicTheme(){const holiday=document.body.dataset.theme==='christmas';const next=holiday?CHRISTMAS_TRACKS:LOFI_TRACKS;if(TRACKS===next)return;lofiAudio.pause();lofiAudio.removeAttribute('src');lofiAudio.load();TRACKS=next;trackIndex=0;ms('musicHeading').textContent=holiday?'🎄 Christmas radio':'🎵 Luna radio';ms('musicCredits').hidden=!holiday;ms('musicSelect').replaceChildren(...TRACKS.map((t,i)=>new Option(t.name,i)));ms('musicStatus').textContent='Choose a song and press play.';updateTrackUI();}
+function updateTrackUI(){musicPlaying=!lofiAudio.paused;musicBtn.textContent=musicPlaying?'🔊':'🎵';ms('musicPlay').textContent=musicPlaying?'Pause':'Play';ms('musicSelect').value=String(trackIndex);}
+function selectTrack(i){trackIndex=(i+TRACKS.length)%TRACKS.length;lofiAudio.src=TRACKS[trackIndex].url;ms('musicStatus').textContent=TRACKS[trackIndex].name;lofiAudio.play().catch(()=>{ms('musicStatus').textContent='Track unavailable. Try another song.';});updateTrackUI();}
+function stopMusic(){lofiAudio.pause();updateTrackUI();}
+function loadTrack(i){selectTrack(i);}
+function nextMusic(){selectTrack(shuffleMusic&&TRACKS.length>1?trackIndex+1+Math.floor(Math.random()*(TRACKS.length-1)):trackIndex+1);}
+ms('musicPlay').onclick=()=>{if(!lofiAudio.paused)stopMusic();else if(!lofiAudio.getAttribute('src'))selectTrack(trackIndex);else lofiAudio.play().catch(()=>{ms('musicStatus').textContent='Unable to play this track.';});};
+ms('musicSelect').onchange=e=>selectTrack(Number(e.target.value));ms('musicPrev').onclick=()=>selectTrack(trackIndex-1);ms('musicNext').onclick=nextMusic;ms('musicShuffle').onclick=()=>{shuffleMusic=!shuffleMusic;ms('musicShuffle').textContent=shuffleMusic?'Shuffle on':'Shuffle off';};ms('musicVolume').oninput=e=>lofiAudio.volume=Number(e.target.value);
+lofiAudio.addEventListener('ended',nextMusic);lofiAudio.addEventListener('play',updateTrackUI);lofiAudio.addEventListener('pause',updateTrackUI);lofiAudio.addEventListener('error',()=>{ms('musicStatus').textContent='Track unavailable. Try another song.';updateTrackUI();});
+musicBtn.title='Music player';musicBtn.onclick=()=>{syncMusicTheme();trackPicker.style.display=trackPicker.style.display==='none'?'block':'none';};document.addEventListener('click',e=>{if(!musicBtn.contains(e.target)&&!trackPicker.contains(e.target))trackPicker.style.display='none';});new MutationObserver(syncMusicTheme).observe(document.body,{attributes:true,attributeFilter:['data-theme']});syncMusicTheme();
 const cloakBtn = document.getElementById('cloakBtn');
 const cloakOptions = [
   { title: 'Google Classroom', favicon: 'https://ssl.gstatic.com/classroom/favicon.png' },
@@ -1765,6 +1648,8 @@ drawSeason();
   astronaut.textContent = '👨‍🚀';
   document.body.appendChild(astronaut);
   function launchAstronaut() {
+    const festive = document.body.dataset.theme === "christmas";
+    astronaut.textContent = festive ? "🦌" : "👨‍🚀";
     const h = window.innerHeight;
     const w = window.innerWidth;
     // Pick a random direction to cross the screen
@@ -1779,7 +1664,8 @@ drawSeason();
       165 + Math.random() * 30;
     astronaut.style.left = startX + 'px';
     astronaut.style.top = startY + 'px';
-    astronaut.style.transform = `rotate(${rotation}deg)`;
+    astronaut.style.transform = festive ? `scaleX(${fromLeft ? -1 : 1}) rotate(-8deg)` : `rotate(${rotation}deg)`;
+    astronaut.style.filter = festive ? "drop-shadow(0 0 10px #e8ce9180)" : "drop-shadow(0 0 8px #7090ff66)";
     astronaut.style.opacity = '0';
     // Fade in
     setTimeout(() => { astronaut.style.opacity = '0.85'; }, 100);

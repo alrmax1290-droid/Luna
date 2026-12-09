@@ -299,7 +299,6 @@ body[data-theme="christmas"] #announcementBar{padding-top:14px}
       <a href="index.html" class="active">home</a>
       <a href="singlefile.html">games</a>
       <a href="browse.html">browse</a>
-      <a href="chat.html">chat</a>
       <a href="suggestions.html">suggestions</a>
       <a href="settings.html">settings</a>
     </div>
@@ -324,7 +323,6 @@ body[data-theme="christmas"] #announcementBar{padding-top:14px}
   <a href="index.html" onclick="closeMobileMenu()">home</a>
   <a href="singlefile.html" onclick="closeMobileMenu()">games</a>
   <a href="browse.html" onclick="closeMobileMenu()">browse</a>
-  <a href="chat.html" onclick="closeMobileMenu()">chat</a>
   <a href="suggestions.html" onclick="closeMobileMenu()">suggestions</a>
   <a href="settings.html" onclick="closeMobileMenu()">settings</a>
 </div>
@@ -354,6 +352,17 @@ body[data-theme="christmas"] #announcementBar{padding-top:14px}
     <div style="font-family:'Space Mono',monospace; font-size:10px; color:#7090ff; letter-spacing:3px; text-transform:uppercase; margin-bottom:16px;">// what's new</div>
     <div style="font-size:22px; font-weight:700; color:#e8eeff; margin-bottom:20px;">Luna Updates</div>
     <div style="display:flex; flex-direction:column; gap:16px;">
+      <div style="border-left:2px solid #7090ff; padding-left:16px;">
+        <div style="font-size:11px; color:#7090ff; font-family:'Space Mono',monospace; margin-bottom:6px;">v3.1 — CHRISTMAS UPDATE 🎄 · DEC 9, 2026</div>
+        <div style="font-size:14px; color:#d0d8f0; line-height:1.6;">
+          ✦ redesigned Christmas theme<br>
+          ✦ animated Christmas lights and snowfall<br>
+          ✦ Christmas countdown<br>
+          ✦ seasonal theme selector<br>
+          ✦ owner-only Mark Fixed for suggestions<br>
+          ✦ removed unused chat and private messaging
+        </div>
+      </div>
       <div style="border-left:2px solid #7090ff; padding-left:16px;">
         <div style="font-size:11px; color:#7090ff; font-family:'Space Mono',monospace; margin-bottom:6px;">v3.0 — NEW SCHOOL YEAR 🎒</div>
         <div style="font-size:14px; color:#d0d8f0; line-height:1.6;">
@@ -635,7 +644,6 @@ const TYPING_QUOTES = [
   "Hope you have a nice gaming session -NRGmason48",
   "if this was real life you'd be dead -angelmag1980",
   "vete para alla -angelmag1980",
-  "i like men -Raul ulloa",
   "I am kevin G btw",
   "I should be payed frfr",
   "teachers literally behind you",
@@ -643,7 +651,6 @@ const TYPING_QUOTES = [
   "alt+tab to get away from the teachers catching you playing games",
   "if you get caught you get caught",
   "contentkeeper sucks",
-  "Jay likes diddy partys",
   "I have to go to the bathroom but I also want to keep playing",
   "Do your work gng",
   "Math class is boring why do you think i made this site?",
@@ -657,7 +664,6 @@ const TYPING_QUOTES = [
   "Better than doing homework, trust me I checked",
   "Teacher won't even notice, just keep that tab ready to switch",
   "Your #1 source for unblocked lessons and bad life choices",
-  "Chat, is this real?",
   "Yk people think you actually learn on here?",
   "If anyone asks, this is a research project",
   "Hopefully your teacher doesnt check your browser history",
@@ -668,10 +674,9 @@ const TYPING_QUOTES = [
   "BOMBOCLATTTTTTTTTTTTTTTTTTTTT",
   "Whats cookin good lookin?",
   "Youuuuu are feeling VERYYYYY bored... and you want to play MOREEEE games",
-  "Wait what if noah is really black tho...?",
   "Hey Alexa how do you say purple in english?",
   "Put the yager black ice in my ass",
-  "If this site doesnt work out im making an only fans",
+  "If this site doesnt work out im not making it out the trenches",
   "PLEASEEEE DONT WHIP ME ANYMORE",
   "I miss the old kanye",
   "Fadded than a hoe fadded than a hoe fadded than a hoe",
@@ -711,7 +716,6 @@ const TYPING_QUOTES = [
   "Better than doing homework, trust me I checked",
   "Teacher won't even notice, just keep that tab ready to switch",
   "Your #1 source for unblocked lessons and bad life choices",
-  "Chat, is this real?",
   "Yk people think you actually learn on here?",
   "If anyone asks, this is a research project",
   "Hopefully your teacher doesnt check your browser history",
@@ -770,7 +774,6 @@ const TYPING_QUOTES = [
   "fockin glizzy bit me man!",
   "I AM A F$#@KING ARCHITECT!",
   "vete a la verga",
-  "N-o-a-h-s T-u-t-o-r-i-n-g H-u-b",
   "He made a statement so trash his gang CLOWNED on him",
   "no YOU whatever",
   "Tell your teacher I said wsg",
@@ -1286,10 +1289,10 @@ changelogBtn.addEventListener('click', () => {
   document.getElementById('changelogModal').style.display = 'flex';
 });
 // Show changelog on first visit
-if (!localStorage.getItem('luna_changelog_v3')) {
+if (!localStorage.getItem('luna_changelog_v3_1')) {
   setTimeout(() => {
     document.getElementById('changelogModal').style.display = 'flex';
-    localStorage.setItem('luna_changelog_v3', '1');
+    localStorage.setItem('luna_changelog_v3_1', '1');
   }, 2000);
 }
 const LOFI_TRACKS = [

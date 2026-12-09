@@ -899,7 +899,16 @@ async function fetchZonesFrom(url, timeoutMs = 12000) {
             throw new Error(`Catalog request failed (${response.status})`);
         }
 
-        const data = await response.json();
+        const text = await response.text();
+        let data;
+        try {
+            data = JSON.parse(text);
+        } catch (originalError) {
+            // Remove trailing commas outside quoted strings only.
+            const repaired = text.replace(/"(?:\\[\s\S]|[^"\\])*"|,\s*(?=[}\]])/g,
+                token => token.startsWith('"') ? token : "");
+            data = JSON.parse(repaired);
+        }
         if (!Array.isArray(data) || data.length === 0) {
             throw new Error("The game catalog was empty or invalid.");
         }

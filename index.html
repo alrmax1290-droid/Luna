@@ -10,7 +10,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-:root{--bg:#04040a;--bg2:#080812;--surface:rgba(255,255,255,0.03);--surface2:rgba(255,255,255,0.06);--border:rgba(255,255,255,0.06);--accent:#c8d8ff;--accent2:#7090ff;--accent3:#a0b8ff;--moon:#e8eeff;--text:#d0d8f0;--muted:#606880;--dim:#303848}
+:root{--bg:#04040a;--bg2:#080812;--surface:rgba(255,x255,255,0.03);--surface2:rgba(255,255,255,0.06);--border:rgba(255,255,255,0.06);--accent:#c8d8ff;--accent2:#7090ff;--accent3:#a0b8ff;--moon:#e8eeff;--text:#d0d8f0;--muted:#606880;--dim:#303848}
 body{font-family:'Space Grotesk', sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
 #constellationCanvas{position:fixed;inset:0;z-index:0;pointer-events:none}
@@ -106,16 +106,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:28
 .cursor-trail{position:fixed;border-radius:50%;pointer-events:none;z-index:99996;transform:translate(-50%, -50%);animation:trailFade 0.5s ease forwards}
 @keyframes trailFade{to{opacity:0;transform:translate(-50%,-50%) scale(0)}}
 
-.explosion-overlay{position:fixed;inset:0;z-index:9998;pointer-events:none;display:none}
-.explosion-ring{position:absolute;border-radius:50%;transform:translate(-50%, -50%) scale(0);animation:ringExpand 0.8s ease-out forwards}
-@keyframes ringExpand{0%{transform:translate(-50%, -50%) scale(0);opacity:1}
-100%{transform:translate(-50%, -50%) scale(8);opacity:0}}
-.explosion-particle{position:absolute;border-radius:50%;animation:particleFly linear forwards}
-@keyframes particleFly{0%{transform:translate(0,0) scale(1);opacity:1}
-100%{transform:var(--tx) scale(0);opacity:0}}
-.screen-flash{position:fixed;inset:0;z-index:9997;pointer-events:none;background:white;opacity:0;transition:opacity 0.1s}
-.screen-flash.flash{opacity:0.3}
-body.alt-theme{--bg:#040a04;--bg2:#060e06;--accent2:#4a9a5a;--accent3:#80c890;--moon:#d0f0d8;--dim:#1a3a1a;--muted:#507060}
 @media (max-width: 900px){.hero{flex-direction:column;padding:40px 24px;min-height:unset;text-align:center}
 .hero-tag{justify-content:center}
 .hero-desc{margin:0 auto 32px}
@@ -138,7 +128,7 @@ footer{flex-direction:column;gap:10px;text-align:center;padding:20px 16px}
 .nav-right{gap:4px}
 .gotd{flex-direction:column;gap:12px;padding:18px}
 .gotd-play{width:100%;text-align:center}
-#aiPanel{width:100vw!important}}
+}
 @media (max-width: 600px){.nav-mobile-menu{display:flex;position:fixed;inset:0;top:54px;background:rgba(4,4,10,0.97);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:8px;z-index:99;padding:24px}
 .nav-mobile-menu a{font-size:18px;padding:12px 24px;border-radius:10px;color:var(--muted);font-family:'Space Grotesk', sans-serif;font-weight:600;width:100%;text-align:center;border:1px solid var(--border)}
 .nav-mobile-menu a:hover{color:var(--text);background:var(--surface2)}
@@ -246,9 +236,6 @@ body[data-theme="thanksgiving"] .hero-title .dim{color:#a96c45;}
 body[data-theme="christmas"] .hero-title .dim{color:#719b83;}
 body[data-theme="thanksgiving"] .quick-card,body[data-theme="thanksgiving"] .gotd,body[data-theme="thanksgiving"] .stat{box-shadow:inset 0 1px rgba(255,220,180,.035),0 14px 35px rgba(0,0,0,.14);}
 body[data-theme="christmas"] .quick-card,body[data-theme="christmas"] .gotd,body[data-theme="christmas"] .stat{box-shadow:inset 0 1px rgba(220,255,230,.035),0 14px 35px rgba(0,0,0,.16);}
-body[data-theme="thanksgiving"] #announcementBar{background:linear-gradient(90deg,rgba(217,119,50,.2),rgba(115,48,28,.12),rgba(217,119,50,.2))!important;border-color:rgba(217,119,50,.3)!important;color:#efb06d!important;}
-body[data-theme="christmas"] #announcementBar{background:linear-gradient(90deg,rgba(35,115,76,.24),rgba(150,40,55,.16),rgba(35,115,76,.24))!important;border-color:rgba(184,61,75,.3)!important;color:#e7c98c!important;}
-body[data-theme="thanksgiving"] #announcementBar button,body[data-theme="christmas"] #announcementBar button{color:inherit!important;}
 body[data-theme="thanksgiving"] #heroSearch,body[data-theme="christmas"] #heroSearch{border-color:var(--border)!important;background:var(--surface)!important;color:var(--text)!important;}
 @media(max-width:900px){.seasonal-pumpkin{transform:translate(-50%,-50%) scale(.82)}.seasonal-tree{transform:translate(-50%,-50%) scale(.82)}}
 @media(max-width:600px){.seasonal-art-caption{font-size:8px;letter-spacing:2px}.seasonal-pumpkin{transform:translate(-50%,-50%) scale(.72)}.seasonal-tree{transform:translate(-50%,-50%) scale(.72)}}
@@ -268,7 +255,6 @@ body[data-theme="christmas"] .holiday-countdown{display:inline-flex;color:#f1d49
 body[data-theme="christmas"] .hero-title .dim{color:#f0d39a;text-shadow:0 0 30px #c69b4540}
 body[data-theme="christmas"] .quick-card,body[data-theme="christmas"] .gotd,body[data-theme="christmas"] .stat{background:linear-gradient(145deg,#142c24,#0b1714);border-top-color:#547464;box-shadow:inset 0 1px 0 #ffffff12,0 12px 30px #0003}
 body[data-theme="christmas"] #heroSearchResults{background:var(--bg2)!important;border-color:var(--border)!important}
-body[data-theme="christmas"] #announcementBar{padding-top:14px}
 @media(max-width:600px){body[data-theme="christmas"] .holiday-lights{top:51px}.holiday-lights i:nth-child(even){display:none}}
 @media(prefers-reduced-motion:reduce){.holiday-lights i,.christmas-scene,.tree-light{animation:none!important}}
 </style>
@@ -286,8 +272,6 @@ body[data-theme="christmas"] #announcementBar{padding-top:14px}
 <div class="cursor-dot" id="cursorDot"></div>
 <div class="cursor-ring" id="cursorRing"></div>
 
-<div class="explosion-overlay" id="explosionOverlay"></div>
-<div class="screen-flash" id="screenFlash"></div>
 <canvas id="constellationCanvas"></canvas>
 <div class="moon-glow"></div>
 <div id="seasonalDecor" aria-hidden="true"></div>
@@ -304,7 +288,6 @@ body[data-theme="christmas"] #announcementBar{padding-top:14px}
     </div>
     <button type="button" class="theme-btn menu-toggle" id="menuToggle" onclick="toggleMobileMenu()" title="Open menu" aria-label="Open navigation menu" aria-controls="mobileMenu" aria-expanded="false">☰</button>
     <button class="theme-btn" id="musicBtn" title="lo-fi music">🎵</button>
-    <button class="theme-btn" onclick="showChromeUpdate()" title="macOS update demo">💻</button>
     <button class="theme-btn" id="changelogBtn" title="whats new">📋</button>
     <button class="theme-btn" id="cloakBtn" title="tab cloak">🔒</button>
     <div class="theme-picker" id="themePicker">
@@ -326,32 +309,22 @@ body[data-theme="christmas"] #announcementBar{padding-top:14px}
   <a href="suggestions.html" onclick="closeMobileMenu()">suggestions</a>
   <a href="settings.html" onclick="closeMobileMenu()">settings</a>
 </div>
-<div id="announcementBar" style="
-  background: linear-gradient(90deg, rgba(112,144,255,0.15), rgba(112,144,255,0.05), rgba(112,144,255,0.15));
-  border-bottom: 1px solid rgba(112,144,255,0.2);
-  padding: 6px 20px;
-  text-align: center;
-  font-size: 12px;
-  font-family: 'Space Mono', monospace;
-  color: #7090ff;
-  letter-spacing: 1px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  position: relative;
-">
-  <span id="announcementText"></span>
-  <button onclick="document.getElementById('announcementBar').style.display='none'" style="
-    background: none; border: none; color: #7090ff; cursor: pointer;
-    font-size: 14px; position: absolute; right: 12px; opacity: 0.6;
-  ">×</button>
-</div>
 <div id="changelogModal" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); align-items:center; justify-content:center; padding:20px;">
   <div style="background:#080812; border:1px solid rgba(112,144,255,0.2); border-radius:16px; max-width:480px; width:100%; padding:28px; position:relative; max-height:80vh; overflow-y:auto;">
     <div style="font-family:'Space Mono',monospace; font-size:10px; color:#7090ff; letter-spacing:3px; text-transform:uppercase; margin-bottom:16px;">// what's new</div>
     <div style="font-size:22px; font-weight:700; color:#e8eeff; margin-bottom:20px;">Luna Updates</div>
     <div style="display:flex; flex-direction:column; gap:16px;">
+      <div style="border-left:2px solid #7090ff; padding-left:16px;">
+        <div style="font-size:11px; color:#7090ff; font-family:'Space Mono',monospace; margin-bottom:6px;">v3.2 — CLEANUP UPDATE · DEC 9, 2026</div>
+        <div style="font-size:14px; color:#d0d8f0; line-height:1.6;">
+          ✦ removed Speed Dial, notes and class timer<br>
+          ✦ removed macOS update demo<br>
+          ✦ announcements now live in What's New<br>
+          ✦ cleaned up unused code<br>
+          ✦ kept seasonal themes and space animations
+        </div>
+      </div>
+      <div style="padding:12px; border:1px solid rgba(112,144,255,.2); border-radius:8px; font-size:13px; line-height:1.6; color:#d0d8f0;"><strong>Announcements</strong><br>🎄 The Christmas theme is here!<br>🎵 Right-click the music button to switch tracks.<br>📲 Install Luna as an app if your browser supports it.<br>💬 Send feedback through the suggestions page.</div>
       <div style="border-left:2px solid #7090ff; padding-left:16px;">
         <div style="font-size:11px; color:#7090ff; font-family:'Space Mono',monospace; margin-bottom:6px;">v3.1 — CHRISTMAS UPDATE 🎄 · DEC 9, 2026</div>
         <div style="font-size:14px; color:#d0d8f0; line-height:1.6;">
@@ -445,22 +418,6 @@ body[data-theme="christmas"] #announcementBar{padding-top:14px}
 </section>
 <div class="divider"></div>
 <div class="section">
-  <div id="speedDialSection" style="margin-bottom:48px;">
-    <div class="section-label" style="display:flex;align-items:center;justify-content:space-between;">
-      <span style="display:flex;align-items:center;gap:10px;"><span style="color:var(--dim);">//</span> speed dial</span>
-      <button onclick="toggleSpeedDialEdit()" id="sdEditBtn" style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--muted);background:none;border:none;cursor:pointer;text-transform:uppercase;">edit</button>
-    </div>
-    <div id="speedDial" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;"></div>
-    <div id="speedDialEdit" style="display:none;margin-top:12px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px;">
-      <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">search a game to pin it</div>
-      <input type="text" id="sdSearch" placeholder="search games..." oninput="sdSearchGames(this.value)" style="
-        width:100%;padding:9px 14px;background:rgba(255,255,255,0.04);
-        border:1px solid var(--border);border-radius:8px;color:var(--text);
-        font-size:13px;font-family:'Space Grotesk',sans-serif;outline:none;margin-bottom:8px;
-      ">
-      <div id="sdResults" style="display:flex;flex-direction:column;gap:4px;max-height:160px;overflow-y:auto;"></div>
-    </div>
-  </div>
   <div id="recentSection" class="recently-played">
     <div class="section-label">u were just playing</div>
     <div class="recent-row" id="recentGrid"></div>
@@ -500,7 +457,7 @@ body[data-theme="christmas"] #announcementBar{padding-top:14px}
   </div>
 </div>
 <footer>
-  <span style="font-family:'Space Mono',monospace; font-size:12px; color:var(--muted);">// luna <span style="color:var(--dim)">v3.0</span></span>
+  <span style="font-family:'Space Mono',monospace; font-size:12px; color:var(--muted);">// luna <span style="color:var(--dim)">v3.2</span></span>
   <div style="display:flex; gap:16px; align-items:center;">
     
     <a href="settings.html" style="font-size:12px; color:var(--dim); font-family:'Space Mono',monospace; transition:color 0.2s;" onmouseover="this.style.color='var(--muted)'" onmouseout="this.style.color='var(--dim)'">settings</a>
@@ -644,6 +601,7 @@ const TYPING_QUOTES = [
   "Hope you have a nice gaming session -NRGmason48",
   "if this was real life you'd be dead -angelmag1980",
   "vete para alla -angelmag1980",
+  "i like men -Raul ulloa",
   "I am kevin G btw",
   "I should be payed frfr",
   "teachers literally behind you",
@@ -651,6 +609,7 @@ const TYPING_QUOTES = [
   "alt+tab to get away from the teachers catching you playing games",
   "if you get caught you get caught",
   "contentkeeper sucks",
+  "Jay likes diddy partys",
   "I have to go to the bathroom but I also want to keep playing",
   "Do your work gng",
   "Math class is boring why do you think i made this site?",
@@ -674,9 +633,10 @@ const TYPING_QUOTES = [
   "BOMBOCLATTTTTTTTTTTTTTTTTTTTT",
   "Whats cookin good lookin?",
   "Youuuuu are feeling VERYYYYY bored... and you want to play MOREEEE games",
+  "Wait what if noah is really black tho...?",
   "Hey Alexa how do you say purple in english?",
   "Put the yager black ice in my ass",
-  "If this site doesnt work out im not making it out the trenches",
+  "If this site doesnt work out im making an only fans",
   "PLEASEEEE DONT WHIP ME ANYMORE",
   "I miss the old kanye",
   "Fadded than a hoe fadded than a hoe fadded than a hoe",
@@ -774,6 +734,7 @@ const TYPING_QUOTES = [
   "fockin glizzy bit me man!",
   "I AM A F$#@KING ARCHITECT!",
   "vete a la verga",
+  "N-o-a-h-s T-u-t-o-r-i-n-g H-u-b",
   "He made a statement so trash his gang CLOWNED on him",
   "no YOU whatever",
   "Tell your teacher I said wsg",
@@ -944,7 +905,6 @@ function applyLunaTheme(theme) {
   const validThemes = ['thanksgiving', 'christmas', 'forest', 'classic'];
   const selected = validThemes.includes(theme) ? theme : 'christmas';
   document.body.dataset.theme = selected;
-  document.body.classList.remove('alt-theme');
   themeBtn.textContent = themeIcons[selected];
   themeBtn.title = 'Current theme: ' + selected.charAt(0).toUpperCase() + selected.slice(1);
   document.querySelectorAll('[data-theme-choice]').forEach(option => {
@@ -996,122 +956,6 @@ document.addEventListener('keydown', event => {
     themeBtn.setAttribute('aria-expanded', 'false');
   }
 });
-function triggerExplosion(cb) {
-  const overlay = document.getElementById('explosionOverlay');
-  const flash = document.getElementById('screenFlash');
-  overlay.style.display = 'block';
-  overlay.innerHTML = '';
-  const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
-  const colors = ['#7090ff','#a0b8ff','#4a9a5a','#c8d8ff'];
-  for (let i = 0; i < 3; i++) {
-    const ring = document.createElement('div');
-    ring.className = 'explosion-ring';
-    ring.style.cssText = `left:${cx}px;top:${cy}px;width:60px;height:60px;border:2px solid ${colors[i]};animation-delay:${i*0.12}s`;
-    overlay.appendChild(ring);
-  }
-  for (let i = 0; i < 30; i++) {
-    const p = document.createElement('div');
-    p.className = 'explosion-particle';
-    const angle = (i/30)*Math.PI*2;
-    const dist = 100 + Math.random()*200;
-    const s = 3 + Math.random()*5;
-    p.style.cssText = `left:${cx}px;top:${cy}px;width:${s}px;height:${s}px;background:${colors[Math.floor(Math.random()*colors.length)]};--tx:translate(${Math.cos(angle)*dist}px,${Math.sin(angle)*dist}px);animation-duration:${0.5+Math.random()*0.4}s;animation-delay:${Math.random()*0.15}s`;
-    overlay.appendChild(p);
-  }
-  flash.classList.add('flash');
-  setTimeout(() => flash.classList.remove('flash'), 100);
-  setTimeout(cb, 350);
-  setTimeout(() => { overlay.style.display = 'none'; overlay.innerHTML = ''; }, 1000);
-}
-
-// SPEED DIAL
-let speedDial = JSON.parse(localStorage.getItem('luna_speeddial') || '[]');
-let sdEditMode = false;
-function renderSpeedDial() {
-  const container = document.getElementById('speedDial');
-  if (!container) return;
-  const slots = 4;
-  let html = '';
-  for (let i = 0; i < slots; i++) {
-    const game = speedDial[i];
-    if (game) {
-      html += `
-        <div style="position:relative;">
-          <a href="singlefile.html" onclick="localStorage.setItem('luna_gotd_search','${game.title.replace(/'/g,"\\'")}');" style="
-            display:flex;flex-direction:column;align-items:center;justify-content:center;
-            gap:8px;padding:16px 8px;border-radius:12px;
-            background:var(--bg2);border:1px solid var(--border);
-            text-decoration:none;transition:all 0.2s;
-          " onmouseover="this.style.borderColor='rgba(112,144,255,0.3)';this.style.transform='translateY(-2px)'"
-             onmouseout="this.style.borderColor='rgba(255,255,255,0.06)';this.style.transform='none'">
-            <span style="font-size:28px;">${game.emoji}</span>
-            <span style="font-size:11px;font-weight:600;color:var(--text);text-align:center;line-height:1.3;">${game.title}</span>
-          </a>
-          ${sdEditMode ? `<button onclick="removeSpeedDial(${i})" style="
-            position:absolute;top:-6px;right:-6px;width:20px;height:20px;
-            border-radius:50%;background:#ff4060;border:none;color:#fff;
-            font-size:12px;cursor:pointer;line-height:1;
-          ">×</button>` : ''}
-        </div>`;
-    } else {
-      html += `
-        <div onclick="${sdEditMode ? 'focusSdSearch()' : 'toggleSpeedDialEdit()'}" style="
-          display:flex;flex-direction:column;align-items:center;justify-content:center;
-          gap:8px;padding:16px 8px;border-radius:12px;
-          background:var(--bg2);border:1px dashed var(--border);
-          cursor:pointer;transition:all 0.2s;min-height:90px;
-        " onmouseover="this.style.borderColor='rgba(112,144,255,0.3)'"
-           onmouseout="this.style.borderColor='rgba(255,255,255,0.06)'">
-          <span style="font-size:24px;color:var(--dim);">+</span>
-          <span style="font-size:11px;color:var(--dim);">pin a game</span>
-        </div>`;
-    }
-  }
-  container.innerHTML = html;
-}
-function toggleSpeedDialEdit() {
-  sdEditMode = !sdEditMode;
-  const editPanel = document.getElementById('speedDialEdit');
-  const btn = document.getElementById('sdEditBtn');
-  editPanel.style.display = sdEditMode ? 'block' : 'none';
-  btn.textContent = sdEditMode ? 'done' : 'edit';
-  btn.style.color = sdEditMode ? 'var(--accent3)' : 'var(--muted)';
-  renderSpeedDial();
-}
-function focusSdSearch() {
-  document.getElementById('sdSearch').focus();
-}
-function sdSearchGames(query) {
-  const results = document.getElementById('sdResults');
-  if (!query.trim()) { results.innerHTML = ''; return; }
-  const matches = GAMES.filter(g => g.title.toLowerCase().includes(query.toLowerCase())).slice(0, 5);
-  results.innerHTML = matches.map(g => `
-    <button onclick="addSpeedDial('${g.key}','${g.title.replace(/'/g,"\\'")}','${g.emoji}')" style="
-      display:flex;align-items:center;gap:10px;padding:8px 12px;
-      border-radius:6px;border:none;background:rgba(255,255,255,0.03);
-      color:var(--text);font-size:13px;cursor:pointer;text-align:left;
-      font-family:'Space Grotesk',sans-serif;transition:all 0.15s;width:100%;
-    " onmouseover="this.style.background='rgba(112,144,255,0.1)'"
-       onmouseout="this.style.background='rgba(255,255,255,0.03)'">
-      <span>${g.emoji}</span><span>${g.title}</span>
-    </button>
-  `).join('');
-}
-function addSpeedDial(key, title, emoji) {
-  if (speedDial.length >= 4) speedDial.pop();
-  if (speedDial.find(g => g.key === key)) return;
-  speedDial.push({ key, title, emoji });
-  localStorage.setItem('luna_speeddial', JSON.stringify(speedDial));
-  document.getElementById('sdSearch').value = '';
-  document.getElementById('sdResults').innerHTML = '';
-  renderSpeedDial();
-}
-function removeSpeedDial(idx) {
-  speedDial.splice(idx, 1);
-  localStorage.setItem('luna_speeddial', JSON.stringify(speedDial));
-  renderSpeedDial();
-}
-renderSpeedDial();
 // HERO SEARCH
 function heroSearchGames(query) {
   const results = document.getElementById('heroSearchResults');
@@ -1258,7 +1102,6 @@ document.addEventListener('keydown', e => {
     window.location.href = 'https://google.com';
   }
   if (e.key === 'Escape') {
-    hideChromeUpdate();
     closeChangelog();
     document.getElementById('rouletteModal').style.display = 'none';
     closeMobileMenu();
@@ -1266,20 +1109,6 @@ document.addEventListener('keydown', e => {
     if (searchResults) searchResults.style.display = 'none';
   }
 });
-// ANNOUNCEMENT BAR
-const announcements = [
-  "🌙 welcome to luna v3.0 — new school year update",
-  "💡 tip: press escape to close a game",
-  "🔒 tab cloak cycles through google classroom, docs, and more",
-  "🎮 type 'lunar' on the homepage for a surprise",
-  "📲 install luna as an app — look for the install button in your address bar",
-  "🎵 lo-fi music available — right-click 🎵 to switch tracks",
-  "⏱️ use the timer widget to track when class ends",
-  "📝 notes widget saves automatically — click 📝 to open",
-  "🌐 browse page for movies, music and more",
-];
-const announcementEl = document.getElementById('announcementText');
-announcementEl.textContent = announcements[Math.floor(Math.random() * announcements.length)];
 // CHANGELOG
 const changelogBtn = document.getElementById('changelogBtn');
 function closeChangelog() {
@@ -1289,10 +1118,10 @@ changelogBtn.addEventListener('click', () => {
   document.getElementById('changelogModal').style.display = 'flex';
 });
 // Show changelog on first visit
-if (!localStorage.getItem('luna_changelog_v3_1')) {
+if (!localStorage.getItem('luna_changelog_v3_2')) {
   setTimeout(() => {
     document.getElementById('changelogModal').style.display = 'flex';
-    localStorage.setItem('luna_changelog_v3_1', '1');
+    localStorage.setItem('luna_changelog_v3_2', '1');
   }, 2000);
 }
 const LOFI_TRACKS = [
@@ -1454,85 +1283,6 @@ applyCloak(cloakIndex);
   background:#04040a; opacity:0; pointer-events:none;
   transition: opacity 0.25s ease;
 "></div>
-<div id="notesWidget" style="
-  position:fixed; bottom:80px; right:20px; z-index:9990;
-  display:none; flex-direction:column;
-  width:260px; border-radius:12px;
-  background:#080812; border:1px solid rgba(112,144,255,0.2);
-  box-shadow:0 8px 32px rgba(0,0,0,0.5);
-">
-  <div style="
-    padding:10px 14px; display:flex; align-items:center;
-    justify-content:space-between; border-bottom:1px solid rgba(112,144,255,0.1);
-    font-family:'Space Mono',monospace; font-size:11px; color:#7090ff;
-    letter-spacing:2px; cursor:move; user-select:none;
-  " id="notesDrag">// notes
-    <button onclick="document.getElementById('notesWidget').style.display='none'" style="
-      background:none;border:none;color:#606880;cursor:pointer;font-size:16px;line-height:1;
-    ">×</button>
-  </div>
-  <textarea id="notesArea" placeholder="type something..." style="
-    background:transparent; border:none; outline:none; resize:none;
-    color:#d0d8f0; font-family:'Space Grotesk',sans-serif; font-size:13px;
-    padding:12px 14px; height:160px; line-height:1.6;
-  "></textarea>
-  <div style="padding:8px 14px; font-size:10px; color:#303848; font-family:'Space Mono',monospace;">auto-saved</div>
-</div>
-<div id="timerWidget" style="
-  position:fixed; bottom:80px; left:20px; z-index:9990;
-  display:none; flex-direction:column;
-  width:220px; border-radius:12px;
-  background:#080812; border:1px solid rgba(112,144,255,0.2);
-  box-shadow:0 8px 32px rgba(0,0,0,0.5);
-">
-  <div style="
-    padding:10px 14px; display:flex; align-items:center;
-    justify-content:space-between; border-bottom:1px solid rgba(112,144,255,0.1);
-    font-family:'Space Mono',monospace; font-size:11px; color:#7090ff; letter-spacing:2px;
-  ">// timer
-    <button onclick="document.getElementById('timerWidget').style.display='none'" style="
-      background:none;border:none;color:#606880;cursor:pointer;font-size:16px;line-height:1;
-    ">×</button>
-  </div>
-  <div style="padding:16px 14px;">
-    <div id="timerDisplay" style="
-      font-family:'Space Mono',monospace; font-size:32px; font-weight:700;
-      color:#e8eeff; text-align:center; margin-bottom:12px; letter-spacing:2px;
-    ">00:00</div>
-    <div style="display:flex; gap:6px; margin-bottom:10px;">
-      <input type="time" id="timerEnd" style="
-        flex:1; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06);
-        color:#d0d8f0; padding:6px 10px; border-radius:6px; font-size:12px;
-        font-family:'Space Grotesk',sans-serif; outline:none;
-      ">
-      <button onclick="startTimer()" style="
-        padding:6px 12px; border-radius:6px; background:#7090ff;
-        border:none; color:#fff; font-size:12px; cursor:pointer;
-        font-weight:600;
-      ">go</button>
-    </div>
-    <div style="font-size:11px; color:#606880; font-family:'Space Mono',monospace; text-align:center;" id="timerLabel">set end time</div>
-  </div>
-</div>
-<div style="
-  position:fixed; bottom:20px; right:20px; z-index:9989;
-  display:flex; gap:8px;
-">
-  <button onclick="toggleNotes()" style="
-    width:40px; height:40px; border-radius:10px;
-    background:#080812; border:1px solid rgba(112,144,255,0.2);
-    color:#7090ff; font-size:16px; cursor:pointer;
-    display:flex; align-items:center; justify-content:center;
-    transition:all 0.2s; backdrop-filter:blur(8px);
-  " title="notes">📝</button>
-  <button onclick="toggleTimer()" style="
-    width:40px; height:40px; border-radius:10px;
-    background:#080812; border:1px solid rgba(112,144,255,0.2);
-    color:#7090ff; font-size:16px; cursor:pointer;
-    display:flex; align-items:center; justify-content:center;
-    transition:all 0.2s; backdrop-filter:blur(8px);
-  " title="class timer">⏱️</button>
-</div>
 <canvas id="seasonCanvas" style="
   position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0.5;
 "></canvas>
@@ -1693,90 +1443,6 @@ drawSeason();
   // First appearance after 10-25 seconds
   setTimeout(launchAstronaut, 10000 + Math.random() * 15000);
 })();
-const notesArea = document.getElementById('notesArea');
-if (notesArea) {
-  notesArea.value = localStorage.getItem('luna_notes') || '';
-  notesArea.addEventListener('input', () => {
-    localStorage.setItem('luna_notes', notesArea.value);
-  });
-}
-function toggleNotes() {
-  const w = document.getElementById('notesWidget');
-  const isVisible = w.style.display === 'flex';
-  w.style.display = isVisible ? 'none' : 'flex';
-}
-// Drag notes widget
-(function() {
-  const widget = document.getElementById('notesWidget');
-  const handle = document.getElementById('notesDrag');
-  if (!handle) return;
-  let dragging = false, ox = 0, oy = 0;
-  handle.addEventListener('mousedown', e => {
-    dragging = true;
-    ox = e.clientX - widget.getBoundingClientRect().left;
-    oy = e.clientY - widget.getBoundingClientRect().top;
-  });
-  document.addEventListener('mousemove', e => {
-    if (!dragging) return;
-    widget.style.left = (e.clientX - ox) + 'px';
-    widget.style.top = (e.clientY - oy) + 'px';
-    widget.style.right = 'auto';
-    widget.style.bottom = 'auto';
-  });
-  document.addEventListener('mouseup', () => dragging = false);
-})();
-// TIMER WIDGET
-function toggleTimer() {
-  const w = document.getElementById('timerWidget');
-  const isVisible = w.style.display === 'flex';
-  w.style.display = isVisible ? 'none' : 'flex';
-}
-let timerInterval = null;
-function startTimer() {
-  const input = document.getElementById('timerEnd').value;
-  if (!input) return;
-  if (timerInterval) clearInterval(timerInterval);
-  function update() {
-    const now = new Date();
-    const [h, m] = input.split(':').map(Number);
-    const end = new Date();
-    end.setHours(h, m, 0, 0);
-    if (end < now) end.setDate(end.getDate() + 1);
-    const diff = Math.max(0, Math.floor((end - now) / 1000));
-    const mins = Math.floor(diff / 60);
-    const secs = diff % 60;
-    const display = document.getElementById('timerDisplay');
-    const label = document.getElementById('timerLabel');
-    display.textContent = `${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
-    display.style.color = diff < 60 ? '#ff6060' : diff < 300 ? '#ffb060' : '#e8eeff';
-    label.textContent = diff === 0 ? '🔔 time!' : `until ${input}`;
-    if (diff === 0) clearInterval(timerInterval);
-  }
-  update();
-  timerInterval = setInterval(update, 1000);
-}
-// MACOS UPDATE ANIMATION
-let chromeUpdateTimer = null;
-function showChromeUpdate() {
-  const overlay = document.getElementById('chromeUpdateOverlay');
-  overlay.style.display = 'flex';
-  let pct = 0;
-  const bar = document.getElementById('chromeUpdateBar');
-  const pctEl = document.getElementById('chromeUpdatePct');
-  bar.style.width = '0%';
-  pctEl.textContent = '0%';
-  if (chromeUpdateTimer) clearInterval(chromeUpdateTimer);
-  chromeUpdateTimer = setInterval(() => {
-    pct += Math.random() * 1.5;
-    if (pct > 99) pct = 99;
-    bar.style.width = pct + '%';
-    pctEl.textContent = `Downloading... ${Math.floor(pct)}%`;
-  }, 200);
-}
-function hideChromeUpdate() {
-  if (chromeUpdateTimer) clearInterval(chromeUpdateTimer);
-  document.getElementById('chromeUpdateOverlay').style.display = 'none';
-}
 // GAME ROULETTE
 function spinRoulette() {
   const modal = document.getElementById('rouletteModal');
@@ -1810,22 +1476,6 @@ function spinRoulette() {
   }, spins < 5 ? 80 : spins < 15 ? 120 : 200);
 }
 </script>
-<div id="chromeUpdateOverlay" style="display:none; position:fixed; inset:0; z-index:999999; background:#1e1e1e; flex-direction:column; align-items:center; justify-content:center; font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;">
-  <div style="text-align:center; max-width:420px;">
-    <div style="width:80px; height:80px; margin:0 auto 24px; background:linear-gradient(135deg,#1a73e8,#34a4f5); border-radius:20px; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 24px rgba(0,0,0,0.4);">
-      <svg width="44" height="44" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
-    </div>
-    <div style="font-size:22px; color:#fff; font-weight:600; margin-bottom:8px;">Software Update</div>
-    <div style="font-size:14px; color:#888; margin-bottom:8px;">macOS Sequoia 15.4.1</div>
-    <div style="font-size:13px; color:#666; margin-bottom:40px;">Installing update... Do not close your Mac.</div>
-    <div style="width:100%; height:6px; background:#333; border-radius:3px; overflow:hidden; margin-bottom:12px;">
-      <div id="chromeUpdateBar" style="height:100%; width:0%; background:linear-gradient(90deg,#1a73e8,#34a4f5); border-radius:3px; transition:width 0.3s ease;"></div>
-    </div>
-    <div id="chromeUpdatePct" style="font-size:13px; color:#888;">Downloading... 0%</div>
-    <div style="margin-top:24px; font-size:12px; color:#555;">Demo screen only</div>
-  </div>
-  <div style="position:absolute; bottom:20px; font-size:11px; color:#444;">Press Escape to exit</div>
-</div>
 <div id="rouletteModal" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.8); backdrop-filter:blur(8px); flex-direction:column; align-items:center; justify-content:center; gap:20px;">
   <div style="background:#080812; border:1px solid rgba(112,144,255,0.2); border-radius:20px; padding:40px; text-align:center; max-width:380px; width:90%;">
     <div style="font-family:'Space Mono',monospace; font-size:10px; color:#7090ff; letter-spacing:3px; margin-bottom:20px;">// spinning...</div>

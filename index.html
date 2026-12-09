@@ -254,13 +254,30 @@ body[data-theme="thanksgiving"] #heroSearch,body[data-theme="christmas"] #heroSe
 @media(max-width:600px){.seasonal-art-caption{font-size:8px;letter-spacing:2px}.seasonal-pumpkin{transform:translate(-50%,-50%) scale(.72)}.seasonal-tree{transform:translate(-50%,-50%) scale(.72)}}
 @media(prefers-reduced-motion:reduce){.season-particle,.seasonal-pumpkin,.seasonal-tree{animation:none!important}}
 
+
+/* Christmas 2026 */
+.holiday-lights,.christmas-scene,.holiday-countdown{display:none}
+body[data-theme="christmas"] .holiday-lights{display:flex;position:fixed;top:57px;left:0;right:0;justify-content:space-around;z-index:101;pointer-events:none;border-top:2px solid #365a49}
+.holiday-lights i{width:7px;height:13px;border-radius:3px 3px 55% 55%;background:var(--bulb);box-shadow:0 0 9px var(--bulb);animation:holidayGlow 3s ease-in-out infinite;animation-delay:calc(var(--i)*-.23s)}
+@keyframes holidayGlow{0%,100%{opacity:.65}50%{opacity:1}}
+body[data-theme="christmas"] .christmas-scene{display:block;width: min(360px,100%);position:absolute;inset:auto;animation:seasonalFloat 8s ease-in-out infinite}
+.christmas-scene svg{width:100%;overflow:visible}.tree-light{filter:drop-shadow(0 0 5px currentColor);animation:holidayGlow 3s infinite}
+body[data-theme="christmas"] .seasonal-tree{display:none}
+body[data-theme="christmas"] .season-particle{color:#e0f3ff;text-shadow:0 0 8px #b4d7ed}
+body[data-theme="christmas"] .holiday-countdown{display:inline-flex;color:#f1d49b;font:11px 'Space Mono',monospace;letter-spacing:1px;margin-bottom:20px;padding:8px 12px;border:1px solid #756044;border-radius:7px;background:#1c2921}
+body[data-theme="christmas"] .hero-title .dim{color:#f0d39a;text-shadow:0 0 30px #c69b4540}
+body[data-theme="christmas"] .quick-card,body[data-theme="christmas"] .gotd,body[data-theme="christmas"] .stat{background:linear-gradient(145deg,#142c24,#0b1714);border-top-color:#547464;box-shadow:inset 0 1px 0 #ffffff12,0 12px 30px #0003}
+body[data-theme="christmas"] #heroSearchResults{background:var(--bg2)!important;border-color:var(--border)!important}
+body[data-theme="christmas"] #announcementBar{padding-top:14px}
+@media(max-width:600px){body[data-theme="christmas"] .holiday-lights{top:51px}.holiday-lights i:nth-child(even){display:none}}
+@media(prefers-reduced-motion:reduce){.holiday-lights i,.christmas-scene,.tree-light{animation:none!important}}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#04040a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Luna">
 </head>
-<body>
+<body data-theme="christmas">
 <div id="introScreen">
   <div class="intro-logo">LUNA</div>
   <div class="intro-line"></div>
@@ -274,6 +291,7 @@ body[data-theme="thanksgiving"] #heroSearch,body[data-theme="christmas"] #heroSe
 <canvas id="constellationCanvas"></canvas>
 <div class="moon-glow"></div>
 <div id="seasonalDecor" aria-hidden="true"></div>
+<div class="holiday-lights" aria-hidden="true"><i style="--i:0;--bulb:#e66b75"></i><i style="--i:1;--bulb:#f4cb78"></i><i style="--i:2;--bulb:#65cda0"></i><i style="--i:3;--bulb:#8cb9f5"></i><i style="--i:4;--bulb:#e66b75"></i><i style="--i:5;--bulb:#f4cb78"></i><i style="--i:6;--bulb:#65cda0"></i><i style="--i:7;--bulb:#8cb9f5"></i><i style="--i:8;--bulb:#e66b75"></i><i style="--i:9;--bulb:#f4cb78"></i><i style="--i:10;--bulb:#65cda0"></i><i style="--i:11;--bulb:#8cb9f5"></i><i style="--i:12;--bulb:#e66b75"></i><i style="--i:13;--bulb:#f4cb78"></i><i style="--i:14;--bulb:#65cda0"></i><i style="--i:15;--bulb:#8cb9f5"></i><i style="--i:16;--bulb:#e66b75"></i><i style="--i:17;--bulb:#f4cb78"></i><i style="--i:18;--bulb:#65cda0"></i><i style="--i:19;--bulb:#8cb9f5"></i><i style="--i:20;--bulb:#e66b75"></i><i style="--i:21;--bulb:#f4cb78"></i><i style="--i:22;--bulb:#65cda0"></i><i style="--i:23;--bulb:#8cb9f5"></i><i style="--i:24;--bulb:#e66b75"></i><i style="--i:25;--bulb:#f4cb78"></i><i style="--i:26;--bulb:#65cda0"></i><i style="--i:27;--bulb:#8cb9f5"></i><i style="--i:28;--bulb:#e66b75"></i><i style="--i:29;--bulb:#f4cb78"></i><i style="--i:30;--bulb:#65cda0"></i><i style="--i:31;--bulb:#8cb9f5"></i></div>
 <nav>
   <a href="index.html" class="nav-logo">LU<span>NA</span></a>
   <div class="nav-right">
@@ -291,11 +309,11 @@ body[data-theme="thanksgiving"] #heroSearch,body[data-theme="christmas"] #heroSe
     <button class="theme-btn" id="changelogBtn" title="whats new">📋</button>
     <button class="theme-btn" id="cloakBtn" title="tab cloak">🔒</button>
     <div class="theme-picker" id="themePicker">
-      <button class="theme-btn" id="themeBtn" type="button" title="Choose appearance" aria-label="Choose appearance" aria-haspopup="true" aria-expanded="false">🍂</button>
+      <button class="theme-btn" id="themeBtn" type="button" title="Choose appearance" aria-label="Choose appearance" aria-haspopup="true" aria-expanded="false">🎄</button>
       <div class="theme-picker-menu" id="themePickerMenu" role="radiogroup" aria-label="Choose a theme">
         <div class="theme-picker-heading">Choose your atmosphere</div>
-        <button class="theme-option" type="button" data-theme-choice="thanksgiving" role="radio" aria-checked="true"><span class="theme-swatch" style="background:linear-gradient(135deg,#d97732,#7d3425 55%,#f0bd72)"></span><span>Thanksgiving</span><span class="theme-option-check">✓</span></button>
-        <button class="theme-option" type="button" data-theme-choice="christmas" role="radio" aria-checked="false"><span class="theme-swatch" style="background:linear-gradient(135deg,#176342,#b83d4b 58%,#d9b66e)"></span><span>Christmas</span><span class="theme-option-check">✓</span></button>
+        <button class="theme-option" type="button" data-theme-choice="thanksgiving" role="radio" aria-checked="false"><span class="theme-swatch" style="background:linear-gradient(135deg,#d97732,#7d3425 55%,#f0bd72)"></span><span>Thanksgiving</span><span class="theme-option-check">✓</span></button>
+        <button class="theme-option" type="button" data-theme-choice="christmas" role="radio" aria-checked="true"><span class="theme-swatch" style="background:linear-gradient(135deg,#176342,#b83d4b 58%,#d9b66e)"></span><span>Christmas</span><span class="theme-option-check">✓</span></button>
         <button class="theme-option" type="button" data-theme-choice="forest" role="radio" aria-checked="false"><span class="theme-swatch" style="background:linear-gradient(135deg,#173f27,#4b9b62)"></span><span>Evergreen</span><span class="theme-option-check">✓</span></button>
         <button class="theme-option" type="button" data-theme-choice="classic" role="radio" aria-checked="false"><span class="theme-swatch" style="background:linear-gradient(135deg,#080812,#7090ff)"></span><span>Midnight</span><span class="theme-option-check">✓</span></button>
       </div>
@@ -382,6 +400,7 @@ body[data-theme="thanksgiving"] #heroSearch,body[data-theme="christmas"] #heroSe
       <span class="dim">luna</span>
     </h1>
     <p class="hero-desc"><span id="typing-quote"></span><span class="typing-cursor">|</span></p>
+    <div class="holiday-countdown" id="holidayCountdown"></div>
     <div class="hero-btns">
       <a href="singlefile.html" class="btn-main">games</a>
       <button onclick="spinRoulette()" class="btn-sec">🎰 spin roulette</button>
@@ -412,7 +431,7 @@ body[data-theme="thanksgiving"] #heroSearch,body[data-theme="christmas"] #heroSe
     <div class="moon"></div>
     <div class="seasonal-pumpkin" aria-hidden="true"><span class="pumpkin-stem"></span><span class="pumpkin-leaf"></span></div>
     <div class="seasonal-tree" aria-hidden="true"><span class="tree-star">✦</span><span class="tree-trunk"></span><i></i><i></i><i></i><b></b><b></b><b></b></div>
-    <div class="seasonal-art-caption" id="seasonalArtCaption">GATHER · PLAY · UNWIND</div>
+    <div class="christmas-scene" aria-hidden="true"><svg viewBox="0 0 340 350" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pine" x2="1" y2=".5"><stop stop-color="#0c382c"/><stop offset=".5" stop-color="#32845b"/><stop offset="1" stop-color="#103d31"/></linearGradient><radialGradient id="halo"><stop stop-color="#f5d28a" stop-opacity=".22"/><stop offset="1" stop-color="#f5d28a" stop-opacity="0"/></radialGradient></defs><circle cx="170" cy="150" r="150" fill="url(#halo)"/><ellipse cx="170" cy="310" rx="142" ry="17" fill="#d9eee8" opacity=".14"/><rect x="157" y="260" width="26" height="46" rx="5" fill="#79503a"/><path d="M170 180 Q 121.0 245 30 285 Q170 305 310 285 Q 219.0 245 170 180Z" fill="url(#pine)" stroke="#80b69a" stroke-opacity=".2"/><path d="M170 130 Q 129.75 195 55 235 Q170 255 285 235 Q 210.25 195 170 130Z" fill="url(#pine)" stroke="#80b69a" stroke-opacity=".2"/><path d="M170 77 Q 139.9 142 84 182 Q170 202 256 182 Q 200.1 142 170 77Z" fill="url(#pine)" stroke="#80b69a" stroke-opacity=".2"/><path d="M170 28 Q 150.05 93 113 133 Q170 153 227 133 Q 189.95 93 170 28Z" fill="url(#pine)" stroke="#80b69a" stroke-opacity=".2"/><g fill="none" stroke="#e9c47b" stroke-width="2.5" opacity=".85"><path d="M126 104 Q170 145 210 113"/><path d="M100 164 Q170 214 238 172"/><path d="M67 225 Q170 285 270 231"/></g><path d="M170 8l7 16 18 2-14 12 4 18-15-9-15 9 4-18-14-12 18-2z" fill="#ffe2a1" class="tree-light"/><circle cx="155" cy="85" r="5" fill="#ffdb8d" class="tree-light" style="animation-delay:0.0s"/><circle cx="190" cy="119" r="6" fill="#ef7780" class="tree-light" style="animation-delay:0.37s"/><circle cx="135" cy="145" r="7" fill="#ef7780" class="tree-light" style="animation-delay:0.74s"/><circle cx="205" cy="160" r="5" fill="#a8d7ff" class="tree-light" style="animation-delay:1.1099999999999999s"/><circle cx="170" cy="190" r="7" fill="#ffdb8d" class="tree-light" style="animation-delay:1.48s"/><circle cx="112" cy="209" r="6" fill="#a8d7ff" class="tree-light" style="animation-delay:1.85s"/><circle cx="232" cy="219" r="7" fill="#ef7780" class="tree-light" style="animation-delay:2.2199999999999998s"/><circle cx="145" cy="251" r="6" fill="#ffdb8d" class="tree-light" style="animation-delay:2.59s"/><circle cx="195" cy="260" r="5" fill="#a8d7ff" class="tree-light" style="animation-delay:2.96s"/><circle cx="84" cy="250" r="5" fill="#ef7780" class="tree-light" style="animation-delay:3.33s"/><g><rect x="56" y="276" width="55" height="37" rx="4" fill="#a83b4b"/><path d="M83 276v37M56 286h55" stroke="#f2d293" stroke-width="6"/><rect x="223" y="267" width="51" height="46" rx="4" fill="#d5b16b"/><path d="M248 267v46M223 280h51" stroke="#8c3441" stroke-width="6"/><rect x="112" y="290" width="38" height="25" rx="3" fill="#387e65"/><path d="M131 290v25" stroke="#e8d5a5" stroke-width="5"/></g></svg></div><div class="seasonal-art-caption" id="seasonalArtCaption"></div>
   </div>
 </section>
 <div class="divider"></div>
@@ -894,7 +913,7 @@ const seasonalDecor = document.getElementById('seasonalDecor');
 const themeIcons = { thanksgiving: '🍂', christmas: '🎄', forest: '🌲', classic: '🌙' };
 const seasonalCopy = {
   thanksgiving: { caption: 'GATHER · PLAY · UNWIND', particles: ['🍂','🍁','✦','🍃'] },
-  christmas: { kicker: 'WINTER LIGHTS · HOLIDAY MODE', caption: 'SNOWFALL · GAMES · GOOD TIMES', particles: ['❄','✧','❅','✦'] },
+  christmas: { kicker: 'WINTER LIGHTS · HOLIDAY MODE', caption: '', particles: ['❄','✧','❅','✦'] },
   forest: { kicker: 'THE GREAT OUTDOORS · CALM MODE', caption: 'TAKE A BREATH · THEN PLAY', particles: ['🌿','✦','🍃'] },
   classic: { kicker: 'A LITTLE SPACE · A LOT TO PLAY', caption: 'EXPLORE YOUR UNIVERSE', particles: ['✦','·','✧'] }
 };
@@ -903,13 +922,13 @@ function buildSeasonalDecor(theme) {
   seasonalDecor.innerHTML = '';
   if (theme === 'classic') return;
   const copy = seasonalCopy[theme];
-  const count = theme === 'thanksgiving' ? 19 : theme === 'christmas' ? 25 : 13;
+  const count = theme === 'thanksgiving' ? 19 : theme === 'christmas' ? 42 : 13;
   for (let i = 0; i < count; i++) {
     const particle = document.createElement('span');
     particle.className = 'season-particle';
     particle.textContent = copy.particles[i % copy.particles.length];
     particle.style.setProperty('--x', (Math.random() * 100) + 'vw');
-    particle.style.setProperty('--size', (theme === 'christmas' ? 10 + Math.random() * 13 : 12 + Math.random() * 13) + 'px');
+    particle.style.setProperty('--size', (theme === 'christmas' ? 5 + Math.random() * 16 : 12 + Math.random() * 13) + 'px');
     particle.style.setProperty('--duration', (12 + Math.random() * 17) + 's');
     particle.style.setProperty('--delay', (-Math.random() * 24) + 's');
     particle.style.setProperty('--drift', ((Math.random() - .5) * 190) + 'px');
@@ -920,7 +939,7 @@ function buildSeasonalDecor(theme) {
 }
 function applyLunaTheme(theme) {
   const validThemes = ['thanksgiving', 'christmas', 'forest', 'classic'];
-  const selected = validThemes.includes(theme) ? theme : 'thanksgiving';
+  const selected = validThemes.includes(theme) ? theme : 'christmas';
   document.body.dataset.theme = selected;
   document.body.classList.remove('alt-theme');
   themeBtn.textContent = themeIcons[selected];
@@ -937,9 +956,19 @@ function applyLunaTheme(theme) {
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', themeColor);
 }
-let savedTheme = 'thanksgiving';
-try { savedTheme = localStorage.getItem('luna_seasonal_theme') || 'thanksgiving'; } catch (e) {}
+let savedTheme = 'christmas';
+try {
+  if (localStorage.getItem('luna_christmas_2026') === '1') savedTheme = localStorage.getItem('luna_seasonal_theme') || 'christmas';
+  localStorage.setItem('luna_christmas_2026', '1');
+} catch (e) {}
 applyLunaTheme(savedTheme);
+function updateHolidayCountdown(){
+ const now=new Date(), target=new Date(now.getFullYear(),11,25);
+ const days=Math.ceil((target-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
+ document.getElementById('holidayCountdown').textContent=days>0 ? '❄ '+days+' days until Christmas' : '✦ Happy holidays!';
+}
+updateHolidayCountdown();
+setInterval(updateHolidayCountdown,60000);
 themeBtn.addEventListener('click', event => {
   event.stopPropagation();
   const open = themeMenu.classList.toggle('open');

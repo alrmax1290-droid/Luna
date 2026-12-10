@@ -332,6 +332,9 @@
           font-size:12px;
         }
       }
+    
+      .board-tabs { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 16px; }
+      .board-tabs button[aria-pressed="true"] { background:var(--accent); color:var(--bg); font-weight:700; }
     </style>
   </head>
   <body>
@@ -378,6 +381,11 @@
           <div class="actions">
             <h2>Community board</h2>
             <button id="refresh">↻ Refresh</button>
+          </div>
+          <div class="board-tabs" role="group" aria-label="Suggestion boards">
+            <button type="button" data-board="active" aria-pressed="true">Active</button>
+            <button type="button" data-board="completed" aria-pressed="false">Completed</button>
+            <button type="button" data-board="declined" aria-pressed="false">Declined</button>
           </div>
           <div class="toolbar">
             <input id="search" aria-label="Search suggestions" placeholder="Search suggestions">
@@ -453,7 +461,18 @@
       const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       const state = s => Object.hasOwn(statuses, s.status) ? s.status : s.fixed ? 'completed' : 'open';
       const options = (selected = '') => Object.entries(statuses).map(([v, t]) => `<option value="${v}" ${v === selected ? 'selected' : ''}>${t}</option>`).join('');
-      $('status').innerHTML += options();
+      let board = 'active';
+      const inBoard = s => board === 'active' ? !['completed', 'declined'].includes(state(s)) : state(s) === board;
+      function updateStatusFilter() {
+          $('status').innerHTML = '<option value="">All statuses</option>' + Object.entries(statuses).filter(([v]) => board === 'active' ? !['completed', 'declined'].includes(v) : v === board).map(([v,t]) => `<option value="${v}">${t}</option>`).join('');
+      }
+      updateStatusFilter();
+      document.querySelectorAll('[data-board]').forEach(button => button.addEventListener('click', () => {
+          board = button.dataset.board;
+          document.querySelectorAll('[data-board]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+          updateStatusFilter();
+          render();
+      }));
       function toast(t) { $('notice').textContent = t; $('notice').hidden = false; clearTimeout(toast.timer); toast.timer = setTimeout(() => $('notice').hidden = true, 4500); }
       async function api(path, body) { const r = await fetch(API + path, body ? { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) } : { cache: 'no-store' }); let d; try {
           d = await r.json();
@@ -462,7 +481,7 @@
           throw Error('Server response unavailable');
       } if (!r.ok)
           throw Error(d.error || 'Request failed (' + r.status + ')'); return d; }
-      function render() { const q = $('search').value.toLowerCase(), cat = $('category').value, st = $('status').value; const filtered = items.filter(s => (!cat || s.type === cat) && (!st || state(s) === st) && [s.text, s.name, s.reply].some(v => String(v || '').toLowerCase().includes(q))); filtered.sort((a, b) => $('sort').value === 'new' ? b.time - a.time : $('sort').value === 'old' ? a.time - b.time : (b.votes || 0) - (a.votes || 0) || b.time - a.time); $('stats').innerHTML = [['Suggestions', items.length], ['Open', items.filter(s => state(s) === 'open').length], ['In development', items.filter(s => ['planned', 'in-progress'].includes(state(s))).length], ['Completed', items.filter(s => state(s) === 'completed').length]].map(([t, n]) => `<div class="stat"><strong>${loaded ? n : '—'}</strong><small>${t}</small></div>`).join(''); $('results').textContent = loaded ? `${filtered.length} of ${items.length} suggestions` : ''; $('list').innerHTML = filtered.map(s => { const id = esc(s.id), st = state(s), voted = votes.includes(String(s.id)); return `<article data-id="${id}"><div class="meta"><span class="tag">${esc(types[s.type] || 'Other')}</span><span class="tag ${st}">${statuses[st]}</span><small>${esc(s.name || 'Anonymous')} · ${esc(new Date(s.time).toLocaleDateString())}</small></div><div class="body">${esc(s.text)}</div>${s.reply ? `<div class="reply"><small>OFFICIAL LUNA RESPONSE</small><div class="body">${esc(s.reply)}</div></div>` : ''}<div class="actions"><button data-action="vote" ${voted ? 'disabled' : ''}>↑ ${Number(s.votes) || 0} ${voted ? '· Voted' : '· Vote'}</button></div>${key ? `<div class="owner"><label>Development status<select class="edit-status">${options(st)}</select></label><label>Official response<textarea class="edit-reply" maxlength="500">${esc(s.reply || '')}</textarea></label><button data-action="save">Save changes</button><button class="danger" data-action="delete">Delete</button></div>` : ''}</article>`; }).join('') || '<div class="empty">' + (loaded ? 'No matching suggestions.' : 'Suggestions unavailable. Try refreshing.') + '</div>'; }
+      function render() { const q = $('search').value.toLowerCase(), cat = $('category').value, st = $('status').value; const filtered = items.filter(s => inBoard(s) && (!cat || s.type === cat) && (!st || state(s) === st) && [s.text, s.name, s.reply].some(v => String(v || '').toLowerCase().includes(q))); filtered.sort((a, b) => $('sort').value === 'new' ? b.time - a.time : $('sort').value === 'old' ? a.time - b.time : (b.votes || 0) - (a.votes || 0) || b.time - a.time); $('stats').innerHTML = [['Suggestions', items.length], ['Open', items.filter(s => state(s) === 'open').length], ['In development', items.filter(s => ['planned', 'in-progress'].includes(state(s))).length], ['Completed', items.filter(s => state(s) === 'completed').length]].map(([t, n]) => `<div class="stat"><strong>${loaded ? n : '—'}</strong><small>${t}</small></div>`).join(''); $('results').textContent = loaded ? `${filtered.length} of ${items.filter(inBoard).length} suggestions` : ''; $('list').innerHTML = filtered.map(s => { const id = esc(s.id), st = state(s), voted = votes.includes(String(s.id)); return `<article data-id="${id}"><div class="meta"><span class="tag">${esc(types[s.type] || 'Other')}</span><span class="tag ${st}">${statuses[st]}</span><small>${esc(s.name || 'Anonymous')} · ${esc(new Date(s.time).toLocaleDateString())}</small></div><div class="body">${esc(s.text)}</div>${s.reply ? `<div class="reply"><small>OFFICIAL LUNA RESPONSE</small><div class="body">${esc(s.reply)}</div></div>` : ''}<div class="actions"><button data-action="vote" ${voted ? 'disabled' : ''}>↑ ${Number(s.votes) || 0} ${voted ? '· Voted' : '· Vote'}</button></div>${key ? `<div class="owner"><label>Development status<select class="edit-status">${options(st)}</select></label><label>Official response<textarea class="edit-reply" maxlength="500">${esc(s.reply || '')}</textarea></label><button data-action="save">Save changes</button><button class="danger" data-action="delete">Delete</button></div>` : ''}</article>`; }).join('') || '<div class="empty">' + (loaded ? 'No matching suggestions.' : 'Suggestions unavailable. Try refreshing.') + '</div>'; }
       async function load() { if (busy)
           return; busy = true; try {
           const d = await api('/suggestions');

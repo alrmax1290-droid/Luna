@@ -1,295 +1,546 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Suggestions - Luna</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Community — Luna</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+    <style>
+      * {
+        box-sizing:border-box;
+      }
 
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
---bg:#04040a;--bg2:#080812;--surface:rgba(255,255,255,.06);
---border:rgba(255,255,255,.07);--accent:#7090ff;
---accent-light:#a0b8ff;--moon:#e8eeff;--text:#d0d8f0;
---muted:#78819b;--dim:#454e65;--green:#80c890;
-}
-body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-a{text-decoration:none;color:inherit}
-nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 36px;height:60px;background:rgba(4,4,10,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
-.nav-logo{font-family:'Space Mono',monospace;font-size:18px;font-weight:700;color:var(--moon);letter-spacing:4px}
-.nav-logo span{color:var(--accent)}
-.nav-links{display:flex;gap:2px}
-.nav-links a{padding:6px 14px;border-radius:6px;font-size:13px;color:var(--muted)}
-.nav-links a:hover{color:var(--text);background:var(--surface)}
-.nav-links a.active{color:var(--accent-light)}
-.page{max-width:760px;margin:0 auto;padding:48px 28px}
-.page-label,.section-label,.input-label{font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:2px}
-.page-label{font-size:10px;color:var(--muted);margin-bottom:8px}
-.page-label:before,.section-label:before{content:'// ';color:var(--dim)}
-.page-title{font-family:'Space Mono',monospace;font-size:32px;color:var(--moon);margin-bottom:8px}
-.page-sub{font-size:14px;color:var(--muted);margin-bottom:34px;line-height:1.6}
-.submit-box,.suggestion-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px}
-.submit-box{padding:24px;margin-bottom:38px}
-.input-label{display:block;font-size:11px;color:var(--muted);margin-bottom:8px}
-.text-input{width:100%;padding:12px 14px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:8px;color:var(--text);font:14px 'Space Grotesk',sans-serif;outline:none;margin-bottom:16px}
-.text-input:focus{border-color:rgba(112,144,255,.5)}
-.text-input::placeholder{color:var(--dim)}
-textarea.text-input{resize:vertical;min-height:100px;line-height:1.6}
-.type-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.type-chip,.vote-btn,.owner-btn{border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-family:'Space Grotesk',sans-serif;transition:.15s}
-.type-chip{padding:6px 13px;border-radius:20px;font-size:12px;font-weight:600}
-.type-chip:hover,.type-chip.selected{border-color:var(--accent);color:var(--accent-light);background:rgba(112,144,255,.12)}
-.submit-btn{width:100%;padding:13px;border:0;border-radius:8px;background:var(--accent);color:white;font:600 14px 'Space Grotesk',sans-serif;cursor:pointer}
-.submit-btn:hover{background:#5878ed}
-.submit-btn:disabled{opacity:.5;cursor:not-allowed}
-.section-label{font-size:10px;color:var(--muted);margin:0 0 18px}
-.suggestions-list{display:flex;flex-direction:column;gap:13px}
-.suggestion-card{padding:18px 20px}
-.suggestion-header{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:9px}
-.suggestion-type{padding:3px 9px;border-radius:12px;font:700 10px 'Space Mono',monospace;text-transform:uppercase}
-.type-game{background:rgba(112,144,255,.15);color:var(--accent-light)}
-.type-feature{background:rgba(80,200,120,.14);color:#80c890}
-.type-bug{background:rgba(255,100,100,.14);color:#ff8585}
-.type-other{background:rgba(255,200,80,.14);color:#ffd060}
-.suggestion-name,.suggestion-meta{font:11px 'Space Mono',monospace;color:var(--dim)}
-.suggestion-text{font-size:14px;line-height:1.65;overflow-wrap:anywhere}
-.card-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px}
-.vote-btn{padding:5px 11px;border-radius:6px;font-size:12px}
-.vote-btn:hover,.vote-btn.voted{border-color:var(--accent);color:var(--accent-light);background:rgba(112,144,255,.1)}
-.vote-btn:disabled{cursor:default;opacity:.8}
-.fixed-tag{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:20px;background:rgba(80,190,120,.12);border:1px solid rgba(100,210,140,.25);color:var(--green);font:10px 'Space Mono',monospace}
-.owner-tools{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:12px}
-.owner-btn{padding:6px 10px;border-radius:6px;font-size:11px}
-.owner-btn:hover{border-color:var(--accent);color:var(--accent-light)}
-.owner-btn.mark-fixed{color:var(--green);border-color:rgba(128,200,144,.25)}
-.loading-text,.empty-text{text-align:center;padding:35px;color:var(--muted);font:11px 'Space Mono',monospace}
-.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,80px);background:#17351e;border:1px solid #4a9a5a;color:#9cdbab;padding:11px 20px;border-radius:8px;font:12px 'Space Mono',monospace;z-index:9999;transition:transform .25s}
-.toast.show{transform:translate(-50%,0)}
-.toast.error{background:#351919;border-color:#9a4a4a;color:#e5a0a0}
-@media(max-width:600px){
-nav{padding:0 13px}.nav-logo{font-size:15px}
-.nav-links a{padding:5px 7px;font-size:11px}
-.page{padding:32px 15px}.page-title{font-size:27px}
-.submit-box{padding:17px}.suggestion-card{padding:15px}
-}
-</style>
-</head>
+      :root {
+        color-scheme:dark;
+        --bg:#080b18;
+        --panel:#111728;
+        --line:#28324a;
+        --accent:#a5baff;
+        --muted:#a0abc4;
+        --text:#edf1ff;
+      }
 
-<body>
-<nav>
-<a href="index.html" class="nav-logo">LU<span>NA</span></a>
-<div class="nav-links">
-<a href="index.html">home</a>
-<a href="singlefile.html">games</a>
-<a href="browse.html">browse</a>
-<a href="suggestions.html" class="active">suggestions</a>
-<a href="settings.html">settings</a>
-</div>
-</nav>
+      body[data-theme=christmas] {
+        --bg:#07130f;
+        --panel:#10231b;
+        --line:#294638;
+        --accent:#a7e4bc;
+        --muted:#a2b9aa;
+        --text:#f0f8ef;
+      }
 
-<main class="page">
-<div class="page-label">feedback</div>
-<h1 class="page-title">suggestions</h1>
-<p class="page-sub">got an idea? found a bug? want a game added? drop it here and i'll see it</p>
+      body {
+        margin:0;
+        color:var(--text);
+        font:15px 'Space Grotesk',sans-serif;
+        background:radial-gradient(ellipse at 75% 0%,var(--line),transparent 55%),var(--bg);
+        min-height:100vh;
+      }
 
-<section class="submit-box">
-<label class="input-label" for="nameInput">your name (optional)</label>
-<input class="text-input" id="nameInput" maxlength="40" placeholder="anonymous">
+      a {
+        color:inherit;
+        text-decoration:none;
+      }
 
-<span class="input-label">type</span>
-<div class="type-row">
-<button class="type-chip selected" type="button" data-type="game">🎮 game request</button>
-<button class="type-chip" type="button" data-type="feature">✨ feature idea</button>
-<button class="type-chip" type="button" data-type="bug">🐛 bug report</button>
-<button class="type-chip" type="button" data-type="other">💬 other</button>
-</div>
+      nav,footer {
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:16px;
+        padding:18px max(24px,calc((100vw - 1200px)/2));
+        border-bottom:1px solid var(--line);
+        flex-wrap:wrap;
+      }
 
-<label class="input-label" for="suggestionInput">suggestion</label>
-<textarea class="text-input" id="suggestionInput" maxlength="1500" placeholder="what's on your mind..."></textarea>
-<button class="submit-btn" id="submitBtn" type="button">send it →</button>
-</section>
+      nav a {
+        margin-right:15px;
+        color:var(--muted);
+      }
 
-<div class="section-label">what people want</div>
-<div id="suggestionsList" class="suggestions-list">
-<div class="loading-text">loading...</div>
-</div>
-</main>
+      nav a.active {
+        color:var(--accent);
+      }
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+      .logo {
+        font:700 20px 'Space Mono',monospace;
+        letter-spacing:5px;
+        color:var(--text);
+      }
 
-<script>
-const WORKER='https://cosmoshub.alrmax1290.workers.dev';
+      main {
+        max-width:1248px;
+        margin:auto;
+        padding:40px 24px 60px;
+      }
 
-let selectedType='game';
-let voted=JSON.parse(localStorage.getItem('luna_votes')||'[]');
+      .eyebrow {
+        font:11px 'Space Mono',monospace;
+        letter-spacing:2px;
+        color:var(--accent);
+      }
 
-function escapeHTML(value){
-return String(value??'').replace(/[&<>"']/g,ch=>({
-'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-}[ch]));
-}
+      h1 {
+        font-size:clamp(32px,5vw,52px);
+        letter-spacing:-2px;
+        margin:12px 0;
+      }
 
-function showToast(message,error=false){
-const el=document.getElementById('toast');
-el.textContent=message;
-el.className='toast'+(error?' error':'')+' show';
-clearTimeout(showToast.timer);
-showToast.timer=setTimeout(()=>el.classList.remove('show'),3000);
-}
+      h2 {
+        font-size:20px;
+        margin:0 0 16px;
+      }
 
-function apiHeaders(extra={}){
-return {'Content-Type':'application/json',...extra};
-}
+      p {
+        color:var(--muted);
+        line-height:1.6;
+      }
 
-document.querySelectorAll('.type-chip').forEach(button=>{
-button.addEventListener('click',()=>{
-selectedType=button.dataset.type;
-document.querySelectorAll('.type-chip').forEach(b=>{
-b.classList.toggle('selected',b===button);
-});
-});
-});
+      .stats {
+        display:grid;
+        grid-template-columns:repeat(4,1fr);
+        gap:12px;
+        margin:28px 0;
+      }
 
-document.getElementById('submitBtn').addEventListener('click',submitSuggestion);
+      .stat,.panel,article {
+        background:var(--panel);
+        border:1px solid var(--line);
+        border-radius:16px;
+        padding:20px;
+      }
 
-async function submitSuggestion(){
-const text=document.getElementById('suggestionInput').value.trim();
-if(!text){showToast('write something first',true);return;}
+      .stat strong {
+        display:block;
+        font-size:30px;
+        color:var(--accent);
+      }
 
-const btn=document.getElementById('submitBtn');
-btn.disabled=true;
-btn.textContent='sending...';
+      small,label {
+        color:var(--muted);
+      }
 
-try{
-const res=await fetch(`${WORKER}/suggestions`,{
-method:'POST',
-headers:apiHeaders(),
-body:JSON.stringify({
-name:document.getElementById('nameInput').value.trim()||'anonymous',
-type:selectedType,text,time:Date.now()
-})
-});
-if(!res.ok)throw new Error('submit failed');
+      .layout {
+        display:grid;
+        grid-template-columns:340px minmax(0,1fr);
+        gap:24px;
+        align-items:start;
+      }
 
-showToast('✓ suggestion sent!');
-document.getElementById('suggestionInput').value='';
-document.getElementById('nameInput').value='';
-await loadSuggestions();
-}catch(e){
-showToast('could not send suggestion',true);
-}finally{
-btn.disabled=false;
-btn.textContent='send it →';
-}
-}
+      .compose {
+        position:sticky;
+        top:20px;
+      }
 
-async function voteSuggestion(id){
-if(voted.includes(String(id)))return;
-try{
-const res=await fetch(`${WORKER}/suggestions/vote`,{
-method:'POST',headers:apiHeaders(),body:JSON.stringify({id})
-});
-if(!res.ok)throw new Error('vote failed');
-voted.push(String(id));
-localStorage.setItem('luna_votes',JSON.stringify(voted));
-await loadSuggestions();
-}catch(e){
-showToast('could not save vote',true);
-}
-}
+      input,textarea,select,button {
+        font:inherit;
+        color:var(--text);
+        border:1px solid var(--line);
+        background:var(--bg);
+        border-radius:9px;
+        padding:10px 12px;
+      }
 
-/* Owner status update: text/plain avoids the custom-header preflight request. */
-async function ownerMarkFixed(id){
-let key=sessionStorage.getItem('luna_admin_key');
-if(!key){
-key=prompt('Owner password:');
-if(!key)return;
-}
+      input,textarea,select {
+        width:100%;
+        margin:7px 0 15px;
+      }
 
-try{
-const res=await fetch(`${WORKER}/suggestions/status`,{
-method:'POST',
-headers:{'Content-Type':'text/plain'},
-body:JSON.stringify({id,fixed:true,adminKey:key})
-});
+      textarea {
+        resize:vertical;
+        min-height:130px;
+      }
 
-if(res.status===401||res.status===403){
-sessionStorage.removeItem('luna_admin_key');
-showToast('owner password was not accepted',true);
-return;
-}
-if(!res.ok)throw new Error('status update failed');
+      button {
+        cursor:pointer;
+      }
 
-sessionStorage.setItem('luna_admin_key',key);
-showToast('✓ marked as fixed');
-await loadSuggestions();
-}catch(e){
-showToast('could not update suggestion status',true);
-}
-}
+      button:hover {
+        border-color:var(--accent);
+      }
 
-function renderSuggestion(s){
-const typeLabels={
-game:'🎮 game',feature:'✨ feature',bug:'🐛 bug',other:'💬 other'
-};
-const fixed=s.fixed===true;
+      button:disabled {
+        opacity:.55;
+        cursor:default;
+      }
 
-return `
-<article class="suggestion-card">
-<div class="suggestion-header">
-<span class="suggestion-type type-${escapeHTML(s.type)}">
-${escapeHTML(typeLabels[s.type]||s.type||'suggestion')}
-</span>
-<span class="suggestion-name">by ${escapeHTML(s.name||'anonymous')}</span>
-${fixed?'<span class="fixed-tag">✓ fixed by owner</span>':''}
-</div>
-<div class="suggestion-text">${escapeHTML(s.text||'')}</div>
-<div class="card-footer">
-<span class="suggestion-meta">${escapeHTML(s.time?new Date(s.time).toLocaleDateString():'')}</span>
-<button class="vote-btn ${voted.includes(String(s.id))?'voted':''}"
-type="button" data-action="vote" data-id="${escapeHTML(s.id)}"
-${voted.includes(String(s.id))?'disabled':''}>
-↑ ${Number(s.votes)||0}
-</button>
-</div>
-<div class="owner-tools">
-${fixed
-?'<span class="fixed-tag">✓ fixed by owner</span>'
-:`<button class="owner-btn mark-fixed" type="button" data-action="fixed" data-id="${escapeHTML(s.id)}">✓ mark fixed (owner)</button>`
-}
-</div>
-</article>`;
-}
+      .primary {
+        background:var(--accent);
+        color:var(--bg);
+        font-weight:700;
+        width:100%;
+      }
 
-document.getElementById('suggestionsList').addEventListener('click',event=>{
-const button=event.target.closest('button[data-action]');
-if(!button)return;
-const id=button.dataset.id;
-if(button.dataset.action==='vote')voteSuggestion(id);
-if(button.dataset.action==='fixed')ownerMarkFixed(id);
-});
+      .toolbar {
+        display:grid;
+        grid-template-columns:2fr 1fr 1fr 1fr;
+        gap:8px;
+      }
 
-async function loadSuggestions(){
-const list=document.getElementById('suggestionsList');
-try{
-const res=await fetch(`${WORKER}/suggestions`);
-if(!res.ok)throw new Error('load failed');
-const data=await res.json();
-const suggestions=Array.isArray(data.suggestions)?data.suggestions:[];
-if(!suggestions.length){
-list.innerHTML='<div class="empty-text">no suggestions yet — be the first!</div>';
-return;
-}
-suggestions.sort((a,b)=>(b.votes||0)-(a.votes||0));
-list.innerHTML=suggestions.map(renderSuggestion).join('');
-}catch(e){
-list.innerHTML='<div class="empty-text">could not load suggestions</div>';
-}
-}
+      .toolbar input,.toolbar select {
+        margin:0 0 12px;
+        min-width:0;
+      }
 
-loadSuggestions();
-</script>
-</body>
+      .list {
+        display:grid;
+        gap:12px;
+      }
+
+      .meta,.actions {
+        display:flex;
+        gap:10px;
+        align-items:center;
+        flex-wrap:wrap;
+      }
+
+      .actions {
+        justify-content:space-between;
+        margin-top:16px;
+      }
+
+      .tag {
+        font-size:11px;
+        padding:4px 8px;
+        border:1px solid var(--line);
+        border-radius:20px;
+        color:var(--accent);
+      }
+
+      .completed {
+        color:#86dca0;
+      }
+
+      .planned {
+        color:#e9c779;
+      }
+
+      .in-progress {
+        color:#a5baff;
+      }
+
+      .declined {
+        color:#e6a3a3;
+      }
+
+      .body {
+        white-space:pre-wrap;
+        overflow-wrap:anywhere;
+        line-height:1.6;
+        margin:14px 0;
+      }
+
+      .reply {
+        border-left:2px solid var(--accent);
+        padding:10px 14px;
+        background:var(--bg);
+        border-radius:5px;
+        overflow-wrap:anywhere;
+      }
+
+      .owner {
+        border-top:1px solid var(--line);
+        margin-top:16px;
+        padding-top:12px;
+      }
+
+      .owner textarea {
+        min-height:70px;
+      }
+
+      .owner button {
+        margin-right:8px;
+      }
+
+      .danger {
+        color:#ffaaaa;
+      }
+
+      .empty {
+        padding:40px;
+        text-align:center;
+        color:var(--muted);
+      }
+
+      #notice {
+        position:fixed;
+        bottom:20px;
+        right:20px;
+        max-width:90vw;
+        padding:14px;
+        background:var(--panel);
+        border:1px solid var(--accent);
+        border-radius:10px;
+        z-index:10;
+      }
+
+      footer {
+        border-top:1px solid var(--line);
+        border-bottom:0;
+        color:var(--muted);
+        font-size:12px;
+      }
+
+      dialog {
+        background:var(--panel);
+        color:var(--text);
+        border:1px solid var(--line);
+        border-radius:16px;
+        width:min(420px,90vw);
+        padding:24px;
+      }
+
+      dialog::backdrop {
+        background:#0009;
+      }
+
+      [hidden] {
+        display:none!important;
+      }
+
+      :focus-visible {
+        outline:2px solid var(--accent);
+        outline-offset:3px;
+      }
+
+      @media(max-width:850px) {
+        .layout {
+          grid-template-columns:1fr;
+        }
+        .compose {
+          position:static;
+        }
+        .toolbar {
+          grid-template-columns:1fr 1fr;
+        }
+        .stats {
+          grid-template-columns:1fr 1fr;
+        }
+      }
+
+      @media(max-width:450px) {
+        main {
+          padding:24px 14px;
+        }
+        .stat,article,.panel {
+          padding:15px;
+        }
+        nav {
+          padding:14px;
+        }
+        nav a {
+          margin-right:8px;
+          font-size:12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a class="logo" href="index.html">LUNA</a>
+      <div>
+        <a href="index.html">Home</a>
+        <a href="singlefile.html">Games</a>
+        <a href="browse.html">Browse</a>
+        <a class="active" href="suggestions.html">Community</a>
+        <a href="settings.html">Settings</a>
+      </div>
+    </nav>
+    <main>
+      <div class="eyebrow">// MISSION CONTROL / COMMUNITY</div>
+      <h1>Shape the future of Luna.</h1>
+      <p>Request games, report issues and vote on ideas. Please keep feedback respectful and avoid sharing personal information.</p>
+      <div class="stats" id="stats">
+      </div>
+      <div class="layout">
+        <section class="panel compose">
+          <h2>Send a suggestion</h2>
+          <form id="compose">
+            <label for="name">Nickname (optional)</label>
+            <input id="name" maxlength="24" placeholder="Anonymous">
+            <label for="type">Category</label>
+            <select id="type">
+              <option value="game">Game request</option>
+              <option value="feature">Feature idea</option>
+              <option value="bug">Bug report</option>
+              <option value="other">Other</option>
+            </select>
+            <label for="message">Your idea</label>
+            <textarea id="message" required maxlength="500" placeholder="Tell us what you would like to see...">
+            </textarea>
+            <small id="length">0 / 500</small>
+            <p>
+              <button class="primary" id="send">Submit suggestion</button>
+            </p>
+          </form>
+          <small>Suggestions are public. Use the filters to check for duplicates first.</small>
+        </section>
+        <section>
+          <div class="actions">
+            <h2>Community board</h2>
+            <button id="refresh">↻ Refresh</button>
+          </div>
+          <div class="toolbar">
+            <input id="search" aria-label="Search suggestions" placeholder="Search suggestions">
+            <select id="category" aria-label="Category">
+              <option value="">All categories</option>
+              <option>game</option>
+              <option>feature</option>
+              <option>bug</option>
+              <option>other</option>
+            </select>
+            <select id="status" aria-label="Status">
+              <option value="">All statuses</option>
+            </select>
+            <select id="sort" aria-label="Sort">
+              <option value="top">Most voted</option>
+              <option value="new">Newest</option>
+              <option value="old">Oldest</option>
+            </select>
+          </div>
+          <small id="results" aria-live="polite">
+          </small>
+          <div class="list" id="list">
+            <div class="empty">Loading suggestions…</div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <span>LUNA / COMMUNITY · v4.2</span>
+      <button id="login">Owner login</button>
+    </footer>
+    <dialog id="dialog">
+      <form id="auth">
+        <h2>Owner access</h2>
+        <label for="password">Owner password</label>
+        <input type="password" id="password" required autocomplete="current-password">
+        <button class="primary">Sign in</button>
+        <button type="button" id="cancel">Cancel</button>
+      </form>
+    </dialog>
+    <div id="notice" role="status" hidden>
+    </div>
+    <script>
+      const $ = id => document.getElementById(id), API = 'https://cosmoshub.alrmax1290.workers.dev';
+      const statuses = { open: 'Open', planned: 'Planned', 'in-progress': 'In progress', completed: 'Completed', declined: 'Declined' }, types = { game: 'Game request', feature: 'Feature idea', bug: 'Bug report', other: 'Other' };
+      let items = [], key = '', busy = false, loaded = false;
+      let votes = [];
+      try {
+          votes = JSON.parse(localStorage.getItem('luna_votes') || '[]');
+          if (!Array.isArray(votes))
+              votes = [];
+      }
+      catch { }
+      let voter;
+      try {
+          voter = localStorage.getItem('luna_voter_id');
+          if (!voter) {
+              voter = crypto.randomUUID();
+              localStorage.setItem('luna_voter_id', voter);
+          }
+      }
+      catch {
+          voter = crypto.randomUUID();
+      }
+      function theme() { try {
+          document.body.dataset.theme = localStorage.getItem('luna_seasonal_theme') === 'classic' ? 'classic' : 'christmas';
+      }
+      catch {
+          document.body.dataset.theme = 'christmas';
+      } }
+      theme();
+      window.addEventListener('storage', theme);
+      const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const state = s => Object.hasOwn(statuses, s.status) ? s.status : s.fixed ? 'completed' : 'open';
+      const options = (selected = '') => Object.entries(statuses).map(([v, t]) => `<option value="${v}" ${v === selected ? 'selected' : ''}>${t}</option>`).join('');
+      $('status').innerHTML += options();
+      function toast(t) { $('notice').textContent = t; $('notice').hidden = false; clearTimeout(toast.timer); toast.timer = setTimeout(() => $('notice').hidden = true, 4500); }
+      async function api(path, body) { const r = await fetch(API + path, body ? { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) } : { cache: 'no-store' }); let d; try {
+          d = await r.json();
+      }
+      catch {
+          throw Error('Server response unavailable');
+      } if (!r.ok)
+          throw Error(d.error || 'Request failed (' + r.status + ')'); return d; }
+      function render() { const q = $('search').value.toLowerCase(), cat = $('category').value, st = $('status').value; const filtered = items.filter(s => (!cat || s.type === cat) && (!st || state(s) === st) && [s.text, s.name, s.reply].some(v => String(v || '').toLowerCase().includes(q))); filtered.sort((a, b) => $('sort').value === 'new' ? b.time - a.time : $('sort').value === 'old' ? a.time - b.time : (b.votes || 0) - (a.votes || 0) || b.time - a.time); $('stats').innerHTML = [['Suggestions', items.length], ['Open', items.filter(s => state(s) === 'open').length], ['In development', items.filter(s => ['planned', 'in-progress'].includes(state(s))).length], ['Completed', items.filter(s => state(s) === 'completed').length]].map(([t, n]) => `<div class="stat"><strong>${loaded ? n : '—'}</strong><small>${t}</small></div>`).join(''); $('results').textContent = loaded ? `${filtered.length} of ${items.length} suggestions` : ''; $('list').innerHTML = filtered.map(s => { const id = esc(s.id), st = state(s), voted = votes.includes(String(s.id)); return `<article data-id="${id}"><div class="meta"><span class="tag">${esc(types[s.type] || 'Other')}</span><span class="tag ${st}">${statuses[st]}</span><small>${esc(s.name || 'Anonymous')} · ${esc(new Date(s.time).toLocaleDateString())}</small></div><div class="body">${esc(s.text)}</div>${s.reply ? `<div class="reply"><small>OFFICIAL LUNA RESPONSE</small><div class="body">${esc(s.reply)}</div></div>` : ''}<div class="actions"><button data-action="vote" ${voted ? 'disabled' : ''}>↑ ${Number(s.votes) || 0} ${voted ? '· Voted' : '· Vote'}</button></div>${key ? `<div class="owner"><label>Development status<select class="edit-status">${options(st)}</select></label><label>Official response<textarea class="edit-reply" maxlength="500">${esc(s.reply || '')}</textarea></label><button data-action="save">Save changes</button><button class="danger" data-action="delete">Delete</button></div>` : ''}</article>`; }).join('') || '<div class="empty">' + (loaded ? 'No matching suggestions.' : 'Suggestions unavailable. Try refreshing.') + '</div>'; }
+      async function load() { if (busy)
+          return; busy = true; try {
+          const d = await api('/suggestions');
+          items = Array.isArray(d.suggestions) ? d.suggestions : [];
+          loaded = true;
+          render();
+      }
+      catch (e) {
+          if (!loaded)
+              render();
+          toast(e.message);
+      }
+      finally {
+          busy = false;
+      } }
+      for (const id of ['search', 'category', 'status', 'sort'])
+          $(id).addEventListener('input', render);
+      $('message').oninput = () => $('length').textContent = $('message').value.length + ' / 500';
+      $('refresh').onclick = load;
+      $('compose').onsubmit = async (e) => { e.preventDefault(); $('send').disabled = true; try {
+          await api('/suggestions', { name: $('name').value.trim(), type: $('type').value, text: $('message').value.trim() });
+          $('message').value = '';
+          $('message').oninput();
+          toast('Suggestion submitted');
+          await load();
+      }
+      catch (e) {
+          toast(e.message);
+      }
+      finally {
+          $('send').disabled = false;
+      } };
+      $('login').onclick = () => { if (key) {
+          key = '';
+          $('login').textContent = 'Owner login';
+          render();
+      }
+      else
+          $('dialog').showModal(); };
+      $('cancel').onclick = () => $('dialog').close();
+      $('auth').onsubmit = async (e) => { e.preventDefault(); try {
+          await api('/suggestions/owner', { action: 'verify', adminKey: $('password').value });
+          key = $('password').value;
+          $('password').value = '';
+          $('dialog').close();
+          $('login').textContent = 'Owner logout';
+          render();
+          toast('Owner mode enabled');
+      }
+      catch (e) {
+          toast(e.message);
+      } };
+      $('list').onclick = async (e) => { const b = e.target.closest('button[data-action]'); if (!b)
+          return; const card = b.closest('article'), id = card.dataset.id, action = b.dataset.action; if (action === 'delete' && !confirm('Permanently delete this suggestion?'))
+          return; b.disabled = true; try {
+          if (action === 'vote') {
+              await api('/suggestions/vote', { id, voter });
+              votes.push(id);
+              try {
+                  localStorage.setItem('luna_votes', JSON.stringify(votes));
+              }
+              catch { }
+          }
+          else {
+              await api('/suggestions/owner', { id, adminKey: key, action, status: card.querySelector('.edit-status').value, reply: card.querySelector('.edit-reply').value });
+              toast(action === 'delete' ? 'Suggestion deleted' : 'Changes saved');
+          }
+          await load();
+      }
+      catch (e) {
+          toast(e.message);
+      }
+      finally {
+          b.disabled = false;
+      } };
+      load();
+      setInterval(() => { if (!key && document.visibilityState === 'visible')
+          load(); }, 60000);
+    </script>
+  </body>
 </html>

@@ -10,7 +10,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-:root{--bg:#04040a;--bg2:#080812;--surface:rgba(255,x255,255,0.03);--surface2:rgba(255,255,255,0.06);--border:rgba(255,255,255,0.06);--accent:#c8d8ff;--accent2:#7090ff;--accent3:#a0b8ff;--moon:#e8eeff;--text:#d0d8f0;--muted:#606880;--dim:#303848}
+:root{--bg:#04040a;--bg2:#080812;--surface:rgba(255,255,255,0.03);--surface2:rgba(255,255,255,0.06);--border:rgba(255,255,255,0.06);--accent:#c8d8ff;--accent2:#7090ff;--accent3:#a0b8ff;--moon:#e8eeff;--text:#d0d8f0;--muted:#606880;--dim:#303848}
 body{font-family:'Space Grotesk', sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
 #constellationCanvas{position:fixed;inset:0;z-index:0;pointer-events:none}
@@ -257,6 +257,13 @@ body[data-theme="christmas"] .quick-card,body[data-theme="christmas"] .gotd,body
 body[data-theme="christmas"] #heroSearchResults{background:var(--bg2)!important;border-color:var(--border)!important}
 @media(max-width:600px){body[data-theme="christmas"] .holiday-lights{top:51px}.holiday-lights i:nth-child(even){display:none}}
 @media(prefers-reduced-motion:reduce){.holiday-lights i,.christmas-scene,.tree-light{animation:none!important}}
+
+.personal-panel{border:1px solid var(--border);background:var(--bg2);border-radius:14px;padding:20px;margin-bottom:28px}.personal-panel h3{color:var(--moon);margin-bottom:12px}.personal-panel select,.personal-panel input[type=search]{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px;max-width:100%;font:inherit}.personal-panel button{cursor:pointer}.personal-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.personal-muted{color:var(--muted);font-size:13px}.no-cursor .cursor-dot,.no-cursor .cursor-ring,.no-cursor .cursor-trail{display:none!important}.quiet-motion #constellationCanvas,.quiet-motion #seasonCanvas,.quiet-motion #seasonalDecor{visibility:hidden}.quiet-motion .moon,.quiet-motion .moon-ring,.quiet-motion .moon-ring2,.quiet-motion .christmas-scene,.quiet-motion .seasonal-tree,.quiet-motion .seasonal-pumpkin,.quiet-motion .holiday-lights i,.quiet-motion .tree-light{animation:none!important}
+
+/* v3.4 compact dashboard */
+.hero{min-height:0;padding:38px 36px 26px;gap:32px;align-items:center}.hero-title{font-size:clamp(38px,5vw,62px);margin-bottom:10px}.hero-tag{margin-bottom:12px}.hero-desc{margin-bottom:16px;max-width:560px;min-height:24px}.hero-right{width:260px;height:260px}.holiday-countdown{margin-bottom:12px!important}.dashboard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding:24px 36px 20px;align-items:start}.dashboard .section-label{margin-bottom:10px}.dashboard .gotd{margin-bottom:0;padding:20px;min-height:112px}.dashboard .recently-played{margin-bottom:18px}.dashboard .personal-panel{margin:0;padding:18px}.dashboard .personal-row{margin:8px 0}.dashboard .personal-row select{flex:1;min-width:100px}.dashboard .stats-row{grid-column:1/-1;grid-template-columns:repeat(2,1fr);margin:0;gap:10px}.dashboard .stat{padding:10px;display:flex;align-items:center;justify-content:center;gap:12px}.dashboard .stat-n{font-size:20px;margin:0}.dashboard .personal-muted{line-height:1.5}.dashboard #favoriteList:empty,.dashboard #continueGame:empty{display:none}.dashboard #favoriteList{max-height:100px;overflow:auto}.dashboard #dailyPick{font-size:13px;color:var(--text)}#preferencesDialog{position:fixed;inset:0;margin:auto;width:min(440px,92vw);max-height:85vh;overflow:auto;background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:24px;z-index:10000}#preferencesDialog::backdrop{background:#0009;backdrop-filter:blur(5px)}.prefs-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}#personalOptions{display:grid;gap:14px;margin:20px 0}#personalOptions input{accent-color:var(--accent2)}#heroSearch:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent3);outline-offset:3px}footer{padding:16px 36px}.hero-left{min-width:0}.hero-btns{margin-bottom:0}
+@media(max-width:900px){.hero{flex-direction:row;text-align:left;padding:30px 24px;gap:16px}.hero-tag,.hero-btns{justify-content:flex-start}.hero-desc{margin:0 0 16px}.hero-right{width:210px;height:210px}.dashboard{padding:20px 24px;gap:12px}.dashboard .gotd{flex-direction:row}.dashboard .gotd-play{width:auto}}
+@media(max-width:650px){.hero{padding:24px 16px;flex-direction:column;align-items:stretch}.hero-right{align-self:center;width:180px;height:180px}.dashboard{grid-template-columns:1fr;padding:16px}.dashboard .gotd{flex-direction:row}.dashboard .stats-row{grid-column:auto}.hero-title{font-size:40px}.nav-right{gap:3px}.theme-btn{width:28px}.hero-desc{min-height:40px}}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#04040a">
@@ -287,6 +294,7 @@ body[data-theme="christmas"] #heroSearchResults{background:var(--bg2)!important;
       <a href="settings.html">settings</a>
     </div>
     <button type="button" class="theme-btn menu-toggle" id="menuToggle" onclick="toggleMobileMenu()" title="Open menu" aria-label="Open navigation menu" aria-controls="mobileMenu" aria-expanded="false">☰</button>
+    <button class="theme-btn" id="personalSettings" title="Display preferences and statistics" aria-label="Display preferences and statistics">⚙</button>
     <button class="theme-btn" id="musicBtn" title="lo-fi music">🎵</button>
     <button class="theme-btn" id="changelogBtn" title="whats new">📋</button>
     <button class="theme-btn" id="cloakBtn" title="tab cloak">🔒</button>
@@ -314,6 +322,8 @@ body[data-theme="christmas"] #heroSearchResults{background:var(--bg2)!important;
     <div style="font-family:'Space Mono',monospace; font-size:10px; color:#7090ff; letter-spacing:3px; text-transform:uppercase; margin-bottom:16px;">// what's new</div>
     <div style="font-size:22px; font-weight:700; color:#e8eeff; margin-bottom:20px;">Luna Updates</div>
     <div style="display:flex; flex-direction:column; gap:16px;">
+      <div style="border-left:2px solid #7090ff;padding-left:16px"><div style="font:11px 'Space Mono',monospace;color:#7090ff;margin-bottom:6px">v3.4 — HOMEPAGE REDESIGN · DEC 10, 2026</div><div style="font-size:14px;line-height:1.6">✦ compact homepage and prominent search<br>✦ library and featured games moved higher<br>✦ display preferences and statistics in a popup<br>✦ streamlined visitor statistics and navigation<br>✦ keyboard search shortcut</div></div>
+      <div style="border-left:2px solid #7090ff;padding-left:16px"><div style="font:11px 'Space Mono',monospace;color:#7090ff;margin-bottom:6px">v3.3 — PERSONALIZATION UPDATE · DEC 10, 2026</div><div style="font-size:14px;line-height:1.6">✦ favorites and continue playing<br>✦ personal game launch statistics and daily picks<br>✦ display preferences and service status<br>✦ music repeat control and saved volume<br>✦ quick access to game reports</div></div>
       <div style="border-left:2px solid #7090ff; padding-left:16px;">
         <div style="font-size:11px; color:#7090ff; font-family:'Space Mono',monospace; margin-bottom:6px;">v3.2 — CLEANUP UPDATE · DEC 9, 2026</div>
         <div style="font-size:14px; color:#d0d8f0; line-height:1.6;">
@@ -376,7 +386,7 @@ body[data-theme="christmas"] #heroSearchResults{background:var(--bg2)!important;
 <audio id="lofiAudio" loop style="display:none"></audio>
 <section class="hero">
   <div class="hero-left">
-    <div class="hero-tag">games / browse / ai</div>
+    <div class="hero-tag">games / browse / music</div>
     <h1 class="hero-title">
       welcome to<br>
       <span class="dim">luna</span>
@@ -384,11 +394,11 @@ body[data-theme="christmas"] #heroSearchResults{background:var(--bg2)!important;
     <p class="hero-desc"><span id="typing-quote"></span><span class="typing-cursor">|</span></p>
     <div class="holiday-countdown" id="holidayCountdown"></div>
     <div class="hero-btns">
-      <a href="singlefile.html" class="btn-main">games</a>
-      <button onclick="spinRoulette()" class="btn-sec">🎰 spin roulette</button>
+      <a href="singlefile.html" class="btn-main">Browse games →</a>
+      <button onclick="spinRoulette()" class="btn-sec">Surprise me</button>
     </div>
-    <div style="margin-top:16px; position:relative; max-width:340px;">
-      <input id="heroSearch" type="search" aria-label="Search games" aria-controls="heroSearchResults" autocomplete="off" placeholder="search games..." style="
+    <div style="margin-top:16px; position:relative; max-width:560px;">
+      <input id="heroSearch" type="search" aria-label="Search games" aria-controls="heroSearchResults" autocomplete="off" placeholder="Search games… ( / )" style="
         width:100%; padding:10px 16px 10px 36px;
         background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06);
         border-radius:8px; color:#d0d8f0; font-size:13px;
@@ -417,47 +427,42 @@ body[data-theme="christmas"] #heroSearchResults{background:var(--bg2)!important;
   </div>
 </section>
 <div class="divider"></div>
-<div class="section">
+<div class="section dashboard">
+  <div class="dashboard-main">
   <div id="recentSection" class="recently-played">
-    <div class="section-label">u were just playing</div>
+    <div class="section-label">recently played</div>
     <div class="recent-row" id="recentGrid"></div>
   </div>
-  <div class="section-label">game of the day or whatever</div>
+  <div class="section-label">game of the day</div>
   <a href="#" id="gotdCard" class="gotd">
     <div class="gotd-left">
-      <div class="gotd-tag">// try this one today</div>
+      <div class="gotd-tag">// featured today</div>
       <div class="gotd-name" id="gotdTitle">loading...</div>
       <div class="gotd-desc" id="gotdDesc"></div>
     </div>
     <div class="gotd-play">play →</div>
   </a>
-  <div class="section-label">where do u wanna go</div>
-  <div class="quick-grid">
-    <a href="singlefile.html" class="quick-card">
-      <span class="qc-icon">🎮</span>
-      <div class="qc-title">games</div>
-      <div class="qc-desc">800+ games on here. search what u want</div>
-    </a>
-    <a href="browse.html" class="quick-card">
-      <span class="qc-icon">🌐</span>
-      <div class="qc-title">browse</div>
-      <div class="qc-desc">movies, music, and anything else</div>
-    </a>
-    <a href="settings.html" class="quick-card">
-      <span class="qc-icon">⚙️</span>
-      <div class="qc-title">settings</div>
-      <div class="qc-desc">tab cloak, themes, panic button and more</div>
-    </a>
+  </div>
+  <div class="dashboard-side">  <div class="personal-panel" id="personalPanel">
+    <h3>Your library</h3><p class="personal-muted">Save and reopen your favorite games.</p>
+    <div class="personal-row"><select id="personalGame" aria-label="Choose a game"></select><button class="btn-sec" id="favoriteToggle">☆ Favorite</button><button class="btn-main" id="personalPlay">Play</button></div>
+    <div id="favoriteList" class="personal-row"></div><div id="continueGame" class="personal-row"></div>
+    <div class="personal-row"><span id="dailyPick"></span><button class="btn-sec" id="dailyPlay">Try today's pick</button></div>
+    <div class="personal-row"><a class="btn-sec" href="suggestions.html">Report a broken game</a></div>
+  </div>
   </div>
   <div class="stats-row">
     <div class="stat"><div class="stat-n">800+</div><div class="stat-l">games</div></div>
     <div class="stat"><div class="stat-n" id="onlineCount">--</div><div class="stat-l">online now</div></div>
-    <div class="stat"><div class="stat-n">🔒</div><div class="stat-l">no tracking</div></div>
-    <div class="stat"><div class="stat-n">24/7</div><div class="stat-l">always up</div></div>
+    
+    
   </div>
 </div>
+<dialog id="preferencesDialog" aria-labelledby="prefsTitle"><div class="prefs-head"><h2 id="prefsTitle">Your Luna</h2><button class="btn-sec" id="closePrefs">Close</button></div><p id="personalStats" class="personal-muted"></p>    <div id="personalOptions"><label><input type="checkbox" id="cursorPref"> Custom cursor</label> &nbsp; <label><input type="checkbox" id="motionPref"> Background animations</label></div>
+    <div class="personal-muted" id="serviceStatus" role="status">Checking services…</div>
+<a class="btn-sec" href="settings.html">More settings</a></dialog>
 <footer>
-  <span style="font-family:'Space Mono',monospace; font-size:12px; color:var(--muted);">// luna <span style="color:var(--dim)">v3.2</span></span>
+  <span style="font-family:'Space Mono',monospace; font-size:12px; color:var(--muted);">// luna <span style="color:var(--dim)">v3.4</span></span>
   <div style="display:flex; gap:16px; align-items:center;">
     
     <a href="settings.html" style="font-size:12px; color:var(--dim); font-family:'Space Mono',monospace; transition:color 0.2s;" onmouseover="this.style.color='var(--muted)'" onmouseout="this.style.color='var(--dim)'">settings</a>
@@ -633,7 +638,6 @@ const TYPING_QUOTES = [
   "BOMBOCLATTTTTTTTTTTTTTTTTTTTT",
   "Whats cookin good lookin?",
   "Youuuuu are feeling VERYYYYY bored... and you want to play MOREEEE games",
-  "Wait what if noah is really black tho...?",
   "Hey Alexa how do you say purple in english?",
   "Put the yager black ice in my ass",
   "If this site doesnt work out im making an only fans",
@@ -956,6 +960,7 @@ document.addEventListener('keydown', event => {
     themeBtn.setAttribute('aria-expanded', 'false');
   }
 });
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!document.activeElement.isContentEditable&&!document.querySelector('dialog[open]')){e.preventDefault();document.getElementById('heroSearch').focus();}});
 // HERO SEARCH
 function heroSearchGames(query) {
   const results = document.getElementById('heroSearchResults');
@@ -1118,10 +1123,10 @@ changelogBtn.addEventListener('click', () => {
   document.getElementById('changelogModal').style.display = 'flex';
 });
 // Show changelog on first visit
-if (!localStorage.getItem('luna_changelog_v3_2')) {
+if (!localStorage.getItem('luna_changelog_v3_4')) {
   setTimeout(() => {
     document.getElementById('changelogModal').style.display = 'flex';
-    localStorage.setItem('luna_changelog_v3_2', '1');
+    localStorage.setItem('luna_changelog_v3_4', '1');
   }, 2000);
 }
 const LOFI_TRACKS = [
@@ -1494,6 +1499,25 @@ function spinRoulette() {
   if (!sky || Math.random() >= 0.25) return;
   window.setTimeout(() => sky.classList.add('eclipse-mode'), 450);
   window.setTimeout(() => sky.classList.remove('eclipse-mode'), 9000);
+})();
+</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), key='luna_personal_v1';
+let state={favorites:[],launches:{},last:null,cursor:true,motion:true};
+try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'));}catch(e){}
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(state));}catch(e){}};
+const find=k=>GAMES.find(g=>g.key===k);
+function record(g){if(!g)return;state.launches[g.key]=(state.launches[g.key]||0)+1;state.last=g.key;save();}
+$('gotdCard').addEventListener('click',()=>record(gotd));$('heroSearchResults').addEventListener('click',e=>{const a=e.target.closest('a');if(a){const title=a.lastElementChild?.textContent;record(GAMES.find(g=>g.title===title));}});
+const select=$('personalGame');select.replaceChildren(...GAMES.slice().sort((a,b)=>a.title.localeCompare(b.title)).map(g=>new Option(g.title,g.key)));
+function launch(g){if(!g)return;record(g);localStorage.setItem('luna_gotd_search',g.title);location.href='singlefile.html';}
+function button(text,fn){const b=document.createElement('button');b.className='btn-sec';b.textContent=text;b.onclick=fn;return b;}
+function render(){const total=Object.values(state.launches).reduce((a,b)=>a+b,0);$('personalStats').textContent=`${total} homepage selections · ${Object.keys(state.launches).length} different games · ${state.favorites.length} favorites (on this device)`;$('favoriteToggle').textContent=state.favorites.includes(select.value)?'★ Remove favorite':'☆ Favorite';$('favoriteList').replaceChildren(...state.favorites.map(find).filter(Boolean).map(g=>button('★ '+g.title,()=>{select.value=g.key;render();select.focus();})));const last=find(state.last);$('continueGame').replaceChildren(...(last?[button('Continue: '+last.title,()=>launch(last))]:[]));}
+select.onchange=render;$('favoriteToggle').onclick=()=>{const k=select.value;state.favorites=state.favorites.includes(k)?state.favorites.filter(x=>x!==k):[...state.favorites,k];save();render();};$('personalPlay').onclick=()=>launch(find(select.value));const daily=GAMES[(Math.floor(Date.now()/86400000)+7)%GAMES.length];$('dailyPick').textContent='Daily challenge: try '+daily.title;$('dailyPlay').onclick=()=>launch(daily);
+$('personalSettings').onclick=()=>{$('preferencesDialog').showModal();};$('closePrefs').onclick=()=>$('preferencesDialog').close();function prefs(){document.body.classList.toggle('no-cursor',!state.cursor);document.body.classList.toggle('quiet-motion',!state.motion);$('cursorPref').checked=state.cursor;$('motionPref').checked=state.motion;save();}$('cursorPref').onchange=e=>{state.cursor=e.target.checked;prefs();};$('motionPref').onchange=e=>{state.motion=e.target.checked;prefs();};prefs();render();
+fetch('https://cosmoshub.alrmax1290.workers.dev/count',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(d=>{$('serviceStatus').textContent=typeof d.count==='number'?'● Visitor service reachable':'Visitor service returned an unexpected response';}).catch(()=>{$('serviceStatus').textContent='○ Visitor service unavailable or blocked';});
+const repeat=button('Repeat off',()=>{lofiAudio.loop=!lofiAudio.loop;repeat.textContent=lofiAudio.loop?'Repeat on':'Repeat off';});$('musicShuffle').after(repeat);try{const v=localStorage.getItem('luna_music_volume');if(v!==null&&Number(v)>=0&&Number(v)<=1){lofiAudio.volume=Number(v);$('musicVolume').value=v;}}catch(e){}$('musicVolume').addEventListener('input',()=>{try{localStorage.setItem('luna_music_volume',$('musicVolume').value);}catch(e){}});
 })();
 </script>
 </body>

@@ -265,7 +265,8 @@ body[data-theme="classic"] .moon-ring,body[data-theme="classic"] .moon-ring2{opa
 <meta name="apple-mobile-web-app-title" content="Luna">
 <script>window.lunaOptions={};try{window.lunaOptions=JSON.parse(localStorage.getItem('luna_personal_v1')||'{}')||{};}catch(e){}</script><style>
 body.hide-snow #seasonCanvas,body.hide-snow #seasonalDecor,body.hide-stars #constellationCanvas,body.hide-decor .holiday-lights,body.hide-trail .cursor-trail{display:none!important}
-</style></head>
+</style><style>#lunaSantaFlight{display:none;position:fixed;left:0;top:15vh;width:clamp(280px,44vw,570px);z-index:45;pointer-events:none;animation:lunaSantaCross 48s linear infinite;will-change:transform}#lunaSantaFlight svg{display:block;width:100%;height:auto;animation:lunaSantaBob 2.8s ease-in-out infinite}body[data-theme="christmas"]:not(.hide-decor):not(.luna-santa-off) #lunaSantaFlight{display:block}@keyframes lunaSantaCross{0%{transform:translate3d(-110%,8vh,0)}28%{transform:translate3d(110vw,-5vh,0)}49%{transform:translate3d(110vw,-5vh,0)}50%{transform:translate3d(110vw,37vh,0) scaleX(-1)}78%{transform:translate3d(-110%,12vh,0) scaleX(-1)}100%{transform:translate3d(-110%,12vh,0) scaleX(-1)}}@keyframes lunaSantaBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}.santa-legs{transform-box:fill-box;transform-origin:50% 0;animation:lunaDeerGallop .65s ease-in-out infinite alternate}@keyframes lunaDeerGallop{from{transform:skewX(-9deg)}to{transform:skewX(12deg)}}@media(prefers-reduced-motion:reduce){#lunaSantaFlight{display:none!important}}</style>
+</head>
 <body data-theme="christmas">
 <div id="introScreen">
   <div class="intro-logo">LUNA</div>
@@ -318,7 +319,7 @@ body.hide-snow #seasonCanvas,body.hide-snow #seasonalDecor,body.hide-stars #cons
     <div style="font-family:'Space Mono',monospace; font-size:10px; color:#7090ff; letter-spacing:3px; text-transform:uppercase; margin-bottom:16px;">// what's new</div>
     <div style="font-size:22px; font-weight:700; color:#e8eeff; margin-bottom:20px;">Luna Updates</div>
     <div style="display:flex; flex-direction:column; gap:16px;">
-      <div style="border-left:2px solid #7090ff;padding-left:16px"><div style="font:11px Space Mono,monospace;color:#7090ff;margin-bottom:6px">v4.4 — LUNAR LOUNGE</div><div>Public, moderated community channels.</div></div><div style="border-left:2px solid #7090ff;padding-left:16px"><div style="font:11px Space Mono,monospace;color:#7090ff;margin-bottom:6px">v4.3 — PERSONAL PREFERENCES · DEC 10, 2026</div><div>Theme previews, performance presets, individual effects and portable settings.</div></div><div style="border-left:2px solid #7090ff;padding-left:16px"><div style="font:11px Space Mono,monospace;color:#7090ff;margin-bottom:6px">v4.2 — COMMUNITY HUB · DEC 10, 2026</div><div>Redesigned suggestions with search, filters, development statuses and owner responses.</div></div>
+      <div style="border-left:2px solid #7090ff;padding-left:16px"><div style="font:11px Space Mono,monospace;color:#7090ff;margin-bottom:6px">CHRISTMAS FLIGHT</div><div>Santa and his reindeer now fly across the Christmas homepage.</div></div><div style="border-left:2px solid #7090ff;padding-left:16px"><div style="font:11px Space Mono,monospace;color:#7090ff;margin-bottom:6px">SURPRISE ME EXPANSION</div><div>90 randomized discoveries, facts, riddles and messages with no repeats per cycle.</div></div><div style="border-left:2px solid #7090ff;padding-left:16px"><div style="font:11px Space Mono,monospace;color:#7090ff;margin-bottom:6px">v4.4 — LUNAR LOUNGE</div><div>Public, moderated community channels.</div></div><div style="border-left:2px solid #7090ff;padding-left:16px"><div style="font:11px Space Mono,monospace;color:#7090ff;margin-bottom:6px">v4.3 — PERSONAL PREFERENCES · DEC 10, 2026</div><div>Theme previews, performance presets, individual effects and portable settings.</div></div><div style="border-left:2px solid #7090ff;padding-left:16px"><div style="font:11px Space Mono,monospace;color:#7090ff;margin-bottom:6px">v4.2 — COMMUNITY HUB · DEC 10, 2026</div><div>Redesigned suggestions with search, filters, development statuses and owner responses.</div></div>
       <div style="border-left:2px solid #7090ff;padding-left:16px"><div style="font:11px Space Mono,monospace;color:#7090ff;margin-bottom:6px">v4.1 — STYLIZED MOON · DEC 10, 2026</div><div style="font-size:14px;line-height:1.6">Softer illustrated lunar artwork with muted blue shading and subtle craters.</div></div>
       <div style="border-left:2px solid #7090ff;padding-left:16px"><div style="font:11px Space Mono,monospace;color:#7090ff;margin-bottom:6px">v4.0 — LUNAR SURFACE · DEC 10, 2026</div><div style="font-size:14px;line-height:1.6">New textured lunar terrain, natural shadows and subtle orbital lighting.</div></div>
       <div style="border-left:2px solid #7090ff;padding-left:16px"><div style="font:11px Space Mono,monospace;color:#7090ff;margin-bottom:6px">v3.9 — CLASSIC THEME FIX · DEC 10, 2026</div><div style="font-size:14px;line-height:1.6">Removed leftover tree artwork from Classic, refined moon shading and orbital rings, and separated seasonal artwork.</div></div>
@@ -1375,24 +1376,476 @@ drawSeason();
   setTimeout(launchAstronaut, 10000 + Math.random() * 15000);
 })();
 // LUNA EASTER EGGS
+const lunaSurprises = [
+  [
+    "🌌",
+    "Cosmic fact",
+    "Sunlight takes about eight minutes to reach Earth."
+  ],
+  [
+    "🌌",
+    "Cosmic fact",
+    "A day on Venus is longer than its year."
+  ],
+  [
+    "🌌",
+    "Cosmic fact",
+    "Mars has two small moons."
+  ],
+  [
+    "🌌",
+    "Cosmic fact",
+    "Uranus rotates on its side."
+  ],
+  [
+    "🌌",
+    "Cosmic fact",
+    "Neptune has extremely fast winds."
+  ],
+  [
+    "🌌",
+    "Cosmic fact",
+    "Jupiter has faint rings."
+  ],
+  [
+    "🌌",
+    "Cosmic fact",
+    "Mercury has ice in permanently shadowed craters."
+  ],
+  [
+    "🌌",
+    "Cosmic fact",
+    "The Moon is slowly moving away from Earth."
+  ],
+  [
+    "🌌",
+    "Cosmic fact",
+    "The Sun contains about 99.8% of the solar system’s mass."
+  ],
+  [
+    "🌌",
+    "Cosmic fact",
+    "Saturn is less dense than water."
+  ],
+  [
+    "🌌",
+    "Cosmic fact",
+    "Olympus Mons on Mars is the largest known volcano in the solar system."
+  ],
+  [
+    "🌌",
+    "Cosmic fact",
+    "Titan has lakes of liquid methane and ethane."
+  ],
+  [
+    "🌌",
+    "Cosmic fact",
+    "Europa likely has an ocean beneath its icy crust."
+  ],
+  [
+    "🌌",
+    "Cosmic fact",
+    "The Moon has moonquakes."
+  ],
+  [
+    "🌌",
+    "Cosmic fact",
+    "A light-year measures distance, not time."
+  ],
+  [
+    "🌌",
+    "Cosmic fact",
+    "The Milky Way is a barred spiral galaxy."
+  ],
+  [
+    "🌌",
+    "Cosmic fact",
+    "Pluto has a heart-shaped region."
+  ],
+  [
+    "🌌",
+    "Cosmic fact",
+    "The Sun is a star."
+  ],
+  [
+    "🌌",
+    "Cosmic fact",
+    "Some stars are cooler than the Sun."
+  ],
+  [
+    "🌌",
+    "Cosmic fact",
+    "Earth’s atmosphere makes stars appear to twinkle."
+  ],
+  [
+    "🌌",
+    "Cosmic fact",
+    "Comets can develop two distinct tails."
+  ],
+  [
+    "🌌",
+    "Cosmic fact",
+    "The Moon always shows roughly the same face to Earth."
+  ],
+  [
+    "🌌",
+    "Cosmic fact",
+    "The first artificial satellite was Sputnik 1."
+  ],
+  [
+    "🌌",
+    "Cosmic fact",
+    "The International Space Station orbits Earth roughly every 90 minutes."
+  ],
+  [
+    "🌌",
+    "Cosmic fact",
+    "The largest moon in our solar system is Ganymede."
+  ],
+  [
+    "📡",
+    "Fictional transmission",
+    "Mission Control requests one more snack."
+  ],
+  [
+    "📡",
+    "Fictional transmission",
+    "Signal decoded: have a stellar day."
+  ],
+  [
+    "📡",
+    "Fictional transmission",
+    "A tiny robot has successfully located your browser."
+  ],
+  [
+    "📡",
+    "Fictional transmission",
+    "Incoming message from the Moon: nice to see you."
+  ],
+  [
+    "📡",
+    "Fictional transmission",
+    "The interstellar coffee machine is offline."
+  ],
+  [
+    "📡",
+    "Fictional transmission",
+    "A passing spaceship has waved hello."
+  ],
+  [
+    "📡",
+    "Fictional transmission",
+    "Transmission complete. No aliens were inconvenienced."
+  ],
+  [
+    "📡",
+    "Fictional transmission",
+    "The lunar library has received your imaginary library card."
+  ],
+  [
+    "📡",
+    "Fictional transmission",
+    "A cosmic delivery drone has misplaced its map."
+  ],
+  [
+    "📡",
+    "Fictional transmission",
+    "The space station cat has taken over Mission Control."
+  ],
+  [
+    "📡",
+    "Fictional transmission",
+    "Orbit established. Destination: wherever curiosity takes you."
+  ],
+  [
+    "📡",
+    "Fictional transmission",
+    "The telescope is reporting unusually excellent vibes."
+  ],
+  [
+    "📡",
+    "Fictional transmission",
+    "A distant civilization has discovered the space bar."
+  ],
+  [
+    "📡",
+    "Fictional transmission",
+    "A satellite just sent you a virtual high five."
+  ],
+  [
+    "📡",
+    "Fictional transmission",
+    "The moonbase jukebox is accepting imaginary requests."
+  ],
+  [
+    "🧩",
+    "Cosmic riddle",
+    "What has a face but never speaks? A clock."
+  ],
+  [
+    "🧩",
+    "Cosmic riddle",
+    "What gets bigger the more you take away? A hole."
+  ],
+  [
+    "🧩",
+    "Cosmic riddle",
+    "What has keys but no locks? A piano."
+  ],
+  [
+    "🧩",
+    "Cosmic riddle",
+    "What travels around the world while staying in a corner? A stamp."
+  ],
+  [
+    "🧩",
+    "Cosmic riddle",
+    "What has hands but cannot clap? A clock."
+  ],
+  [
+    "🧩",
+    "Cosmic riddle",
+    "What has a neck but no head? A bottle."
+  ],
+  [
+    "🧩",
+    "Cosmic riddle",
+    "What has many teeth but cannot bite? A comb."
+  ],
+  [
+    "🧩",
+    "Cosmic riddle",
+    "What can fill a room without taking up space? Light."
+  ],
+  [
+    "🧩",
+    "Cosmic riddle",
+    "What has one eye but cannot see? A needle."
+  ],
+  [
+    "🧩",
+    "Cosmic riddle",
+    "What has a ring but no finger? A telephone."
+  ],
+  [
+    "✨",
+    "Little discovery",
+    "You found an imaginary moon rock."
+  ],
+  [
+    "✨",
+    "Little discovery",
+    "A tiny constellation appears just for this moment."
+  ],
+  [
+    "✨",
+    "Little discovery",
+    "You discovered a fictional planet named Waffle-9."
+  ],
+  [
+    "✨",
+    "Little discovery",
+    "An imaginary comet has left a trail of confetti."
+  ],
+  [
+    "✨",
+    "Little discovery",
+    "You found a postcard from the rings of Saturn."
+  ],
+  [
+    "✨",
+    "Little discovery",
+    "A pocket-sized galaxy has joined your collection of imaginary treasures."
+  ],
+  [
+    "✨",
+    "Little discovery",
+    "You discovered the legendary invisible space potato."
+  ],
+  [
+    "✨",
+    "Little discovery",
+    "A tiny astronaut has finished their lunch break."
+  ],
+  [
+    "✨",
+    "Little discovery",
+    "You found a fictional star chart with a smiley face on it."
+  ],
+  [
+    "✨",
+    "Little discovery",
+    "An imaginary rover has drawn a heart in the dust."
+  ],
+  [
+    "✨",
+    "Little discovery",
+    "You discovered a moon shaped suspiciously like a pancake."
+  ],
+  [
+    "✨",
+    "Little discovery",
+    "A cosmic penguin has joined the expedition."
+  ],
+  [
+    "✨",
+    "Little discovery",
+    "You found a lost ticket to an imaginary lunar cinema."
+  ],
+  [
+    "✨",
+    "Little discovery",
+    "A tiny nebula has been named after a sandwich."
+  ],
+  [
+    "✨",
+    "Little discovery",
+    "A friendly fictional alien offers you a sticker."
+  ],
+  [
+    "😄",
+    "Lunar humor",
+    "Why did the astronaut bring a pencil? To draw an orbit."
+  ],
+  [
+    "😄",
+    "Lunar humor",
+    "The Moon called. It needs some space."
+  ],
+  [
+    "😄",
+    "Lunar humor",
+    "Saturn has excellent ring management."
+  ],
+  [
+    "😄",
+    "Lunar humor",
+    "Gravity: the original reason things fall for Earth."
+  ],
+  [
+    "😄",
+    "Lunar humor",
+    "My imaginary spaceship runs on snacks and questionable navigation."
+  ],
+  [
+    "😄",
+    "Lunar humor",
+    "A black hole walked into a joke. The punchline disappeared."
+  ],
+  [
+    "😄",
+    "Lunar humor",
+    "The asteroid’s favorite music genre? Rock."
+  ],
+  [
+    "😄",
+    "Lunar humor",
+    "The space elevator is having its ups and downs."
+  ],
+  [
+    "😄",
+    "Lunar humor",
+    "A lunar restaurant has great food but no atmosphere."
+  ],
+  [
+    "😄",
+    "Lunar humor",
+    "The robot tried to tell a joke, but it needed an update."
+  ],
+  [
+    "🎄",
+    "Holiday surprise",
+    "An imaginary reindeer has achieved lunar orbit."
+  ],
+  [
+    "🎄",
+    "Holiday surprise",
+    "A snowflake has landed on the moonbase window."
+  ],
+  [
+    "🎄",
+    "Holiday surprise",
+    "The space station is decorating its antenna."
+  ],
+  [
+    "🎄",
+    "Holiday surprise",
+    "A tiny astronaut has wrapped a present for Mars."
+  ],
+  [
+    "🎄",
+    "Holiday surprise",
+    "Mission Control has declared a cocoa break."
+  ],
+  [
+    "🎄",
+    "Holiday surprise",
+    "A festive satellite is broadcasting holiday cheer."
+  ],
+  [
+    "🎄",
+    "Holiday surprise",
+    "A fictional snowman is applying for astronaut training."
+  ],
+  [
+    "🎄",
+    "Holiday surprise",
+    "A comet has delivered an imaginary candy cane."
+  ],
+  [
+    "🎄",
+    "Holiday surprise",
+    "The moonbase tree has a star on top, naturally."
+  ],
+  [
+    "🎄",
+    "Holiday surprise",
+    "A tiny robot is wearing a festive scarf."
+  ],
+  [
+    "🌠",
+    "Rare discovery",
+    "You found the legendary golden moon. An imaginary treasure from the Luna archives."
+  ],
+  [
+    "👾",
+    "Rare transmission",
+    "A fictional alien has unlocked the secret snack compartment."
+  ],
+  [
+    "💎",
+    "Rare discovery",
+    "A crystalline asteroid has appeared on your imaginary star map."
+  ],
+  [
+    "🛸",
+    "Rare encounter",
+    "An unidentified fictional flying object has stopped to ask for directions."
+  ],
+  [
+    "🌙",
+    "Lunar message",
+    "Every great discovery begins with curiosity."
+  ]
+];
+let surpriseDeck = [];
 let lastSurprise = -1;
 function lunaSurprise() {
-  const themes = ['classic','christmas'].filter(t=>t!==document.body.dataset.theme);
-  const choices = [
-    ['🌌','Cosmic postcard','A day on Venus lasts longer than its year.'],
-    ['☄️','Comet sighting','A little visitor from the edge of the solar system.'],
-    ['🪐','Planetary fact','Saturn is less dense than water.'],
-    ['🌙','Lunar eclipse','A rare alignment in your corner of the universe.'],
-    ['✨','Theme discovery','A different Luna atmosphere awaits.'],
-    ['🛰️','Signal received','You found a hidden message from Luna.']
-  ];
-  let i; do { i=Math.floor(Math.random()*choices.length); } while(i===lastSurprise); lastSurprise=i;
-  const [emoji,title,description]=choices[i];
-  if(i===4) applyLunaTheme(themes[Math.floor(Math.random()*themes.length)]);
-  document.getElementById('surpriseEmoji').textContent=emoji;
-  document.getElementById('surpriseTitle').textContent=title;
-  document.getElementById('surpriseDescription').textContent=description;
-  const dialog=document.getElementById('surpriseDialog'); if(!dialog.open) dialog.showModal();
+  if (!surpriseDeck.length) {
+    surpriseDeck = lunaSurprises.map((_, i) => i);
+    for (let i = surpriseDeck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [surpriseDeck[i], surpriseDeck[j]] = [surpriseDeck[j], surpriseDeck[i]];
+    }
+    if (surpriseDeck.at(-1) === lastSurprise) [surpriseDeck[0], surpriseDeck[surpriseDeck.length - 1]] = [surpriseDeck.at(-1), surpriseDeck[0]];
+  }
+  lastSurprise = surpriseDeck.pop();
+  const [emoji,title,description] = lunaSurprises[lastSurprise];
+  document.getElementById("surpriseEmoji").textContent = emoji;
+  document.getElementById("surpriseTitle").textContent = title;
+  document.getElementById("surpriseDescription").textContent = description;
+  const dialog = document.getElementById("surpriseDialog");
+  if (!dialog.open) dialog.showModal();
 }
 </script>
 <dialog id="surpriseDialog" aria-labelledby="surpriseTitle" style="position:fixed;inset:0;margin:auto;width:min(380px,90vw);padding:30px;text-align:center;background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:20px">
@@ -1424,5 +1877,5 @@ fetch('https://cosmoshub.alrmax1290.workers.dev/count',{cache:'no-store'}).then(
 const repeat=button('Repeat off',()=>{lofiAudio.loop=!lofiAudio.loop;repeat.textContent=lofiAudio.loop?'Repeat on':'Repeat off';});$('musicShuffle').after(repeat);try{const v=localStorage.getItem('luna_music_volume');if(v!==null&&Number(v)>=0&&Number(v)<=1){lofiAudio.volume=Number(v);$('musicVolume').value=v;}}catch(e){}$('musicVolume').addEventListener('input',()=>{try{localStorage.setItem('luna_music_volume',$('musicVolume').value);}catch(e){}});
 })();
 </script>
-<script>for(const k of ['snow','stars','decor','trail'])document.body.classList.toggle('hide-'+k,window.lunaOptions[k]===false);</script><a href="chat.html" style="position:fixed;bottom:64px;right:22px;z-index:90;background:#263b65;color:white;padding:12px 19px;border:1px solid #7090ff;border-radius:28px;font:600 14px Space Grotesk,sans-serif;text-decoration:none;box-shadow:0 6px 24px #0006">◉ Lunar Lounge</a></body>
+<script>for(const k of ['snow','stars','decor','trail'])document.body.classList.toggle('hide-'+k,window.lunaOptions[k]===false);</script><a href="chat.html" style="position:fixed;bottom:64px;right:22px;z-index:90;background:#263b65;color:white;padding:12px 19px;border:1px solid #7090ff;border-radius:28px;font:600 14px Space Grotesk,sans-serif;text-decoration:none;box-shadow:0 6px 24px #0006">◉ Lunar Lounge</a><div id="lunaSantaFlight" aria-hidden="true"><svg viewBox="0 0 640 160" xmlns="http://www.w3.org/2000/svg"><defs><g id="lunaDeer"><path d="M22 75Q5 62 8 52L34 65" fill="#795b4b"/><g class="santa-legs" fill="none" stroke="#705044" stroke-width="8" stroke-linecap="round"><path d="M48 91L36 113 55 124M75 91L69 113 86 122M105 88L124 105 145 99M117 84L139 91 151 81"/></g><ellipse cx="79" cy="75" rx="54" ry="25" fill="#98715c"/><path d="M108 78Q119 43 139 24L153 31 137 80Z" fill="#98715c"/><path d="M135 28Q145 16 160 25L179 36 174 47 151 43 141 49Z" fill="#98715c"/><path d="M142 27L129 12 142 15Z" fill="#b58a6d"/><path d="M148 24L139 8 126 0M139 8L151 0M139 8L126 8M155 25L153 10 165 0" fill="none" stroke="#d5b68b" stroke-width="3.5" stroke-linecap="round"/><circle cx="158" cy="30" r="2.5" fill="#231d20"/><path d="M103 51L108 96M26 76L132 76" fill="none" stroke="#e1bb70" stroke-width="3"/><circle cx="174" cy="40" r="4" fill="#503a36"/></g></defs><g fill="#f5d994" opacity=".8"><path d="M12 85l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM38 61l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><circle cx="25" cy="110" r="2"/><circle cx="48" cy="92" r="2"/></g><g transform="translate(55 18)"><ellipse cx="46" cy="53" rx="25" ry="29" fill="#a18a62"/><rect x="55" y="39" width="26" height="25" rx="3" fill="#39866a"/><path d="M68 39v25M55 50h26" stroke="#e4c27c" stroke-width="3"/><path d="M85 62Q80 39 100 35Q115 35 128 65" fill="#b8414d"/><circle cx="101" cy="25" r="13" fill="#e9bb9e"/><path d="M89 25Q100 36 114 25Q112 48 101 48Q90 42 89 25" fill="#fff2e4"/><path d="M86 20L101 -4 115 20Z" fill="#c94b55"/><path d="M86 20h29" stroke="#fff2e4" stroke-width="6" stroke-linecap="round"/><circle cx="101" cy="-4" r="5" fill="#fff2e4"/><path d="M114 44L141 57" stroke="#c94b55" stroke-width="11" stroke-linecap="round"/><circle cx="144" cy="58" r="5" fill="#fff2e4"/><path d="M17 67Q66 55 133 65L151 54Q165 55 154 78L141 106Q78 124 31 109Q17 98 17 67Z" fill="#a93448" stroke="#e5bc70" stroke-width="4"/><path d="M30 78Q78 68 135 76L125 100Q76 110 39 99Z" fill="#7e2639"/><path d="M45 110L40 126M124 109L120 126M7 126Q82 140 151 117Q170 110 164 99" fill="none" stroke="#e5bc70" stroke-width="4" stroke-linecap="round"/></g><g fill="none" stroke="#d6b474" stroke-width="2" opacity=".9"><path d="M199 76L280 92 410 75 540 59M199 76L280 71 410 54 540 38"/></g><use href="#lunaDeer" transform="translate(215 43) scale(.8)"/><use href="#lunaDeer" transform="translate(350 27) scale(.8)"/><use href="#lunaDeer" transform="translate(485 11) scale(.8)"/><circle cx="624" cy="43" r="4.5" fill="#ff6870"/></svg></div><script>document.body.classList.toggle('luna-santa-off',window.lunaOptions.motion===false);</script></body>
 </html>

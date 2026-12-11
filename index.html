@@ -155,18 +155,6 @@ to{filter:brightness(1)}}
 @media (max-width: 600px), (pointer: coarse){.cursor-dot, .cursor-ring, .cursor-trail{display:none!important}}
 
 /* SEASONAL THEMES */
-body[data-theme="thanksgiving"]{
-  --bg:#120b08;--bg2:#1c100b;--surface:rgba(255,220,170,.045);--surface2:rgba(255,220,170,.085);
-  --border:rgba(237,164,91,.17);--accent:#ffe0ad;--accent2:#d97732;--accent3:#f0ad62;
-  --moon:#fff0d9;--text:#ead8c2;--muted:#a88b72;--dim:#68432e;
-  background:radial-gradient(ellipse at 15% 5%,rgba(154,75,30,.20),transparent 38%),radial-gradient(ellipse at 85% 35%,rgba(116,42,37,.14),transparent 42%),var(--bg);
-}
-body[data-theme="thanksgiving"] nav{background:rgba(18,11,8,.86);box-shadow:0 1px 0 rgba(217,119,50,.12)}
-body[data-theme="thanksgiving"] .moon-glow{background:radial-gradient(circle,rgba(217,119,50,.15),transparent 70%)}
-body[data-theme="thanksgiving"] .btn-main,body[data-theme="thanksgiving"] .gotd-play{background:linear-gradient(135deg,#d97732,#a94e2a);box-shadow:0 5px 22px rgba(190,91,42,.24)}
-body[data-theme="thanksgiving"] .btn-main:hover,body[data-theme="thanksgiving"] .gotd:hover .gotd-play{background:linear-gradient(135deg,#eb9148,#bd6036)}
-body[data-theme="thanksgiving"] .hero-title .accent,body[data-theme="thanksgiving"] .nav-logo span{color:#e99a50}
-body[data-theme="thanksgiving"] .quick-card:hover,body[data-theme="thanksgiving"] .gotd:hover{border-color:rgba(233,154,80,.36)}
 body[data-theme="christmas"]{
   --bg:#07110e;--bg2:#0c1b16;--surface:rgba(222,244,224,.04);--surface2:rgba(222,244,224,.08);
   --border:rgba(132,190,151,.17);--accent:#f4e7c4;--accent2:#b83d4b;--accent3:#e0a5a6;
@@ -182,8 +170,6 @@ body[data-theme="christmas"] .quick-card:hover,body[data-theme="christmas"] .got
 body[data-theme="christmas"] .hero-tag::before{background:linear-gradient(90deg,transparent,#b83d4b)}
 body[data-theme="classic"]{--bg:#04040a;--bg2:#080812;--surface:rgba(255,255,255,.03);--surface2:rgba(255,255,255,.06);--border:rgba(255,255,255,.06);--accent:#c8d8ff;--accent2:#7090ff;--accent3:#a0b8ff;--moon:#e8eeff;--text:#d0d8f0;--muted:#606880;--dim:#303848}
 body[data-theme="classic"] nav{background:rgba(4,4,10,.85)}
-body[data-theme="forest"]{--bg:#071009;--bg2:#0c1a10;--surface:rgba(210,245,215,.035);--surface2:rgba(210,245,215,.075);--border:rgba(120,190,130,.15);--accent:#d5f0d8;--accent2:#4b9b62;--accent3:#8bd49a;--moon:#e4f5e6;--text:#cfe3d1;--muted:#78927c;--dim:#31543a;background:radial-gradient(ellipse at 15% 8%,rgba(54,125,69,.18),transparent 42%),var(--bg)}
-body[data-theme="forest"] nav{background:rgba(7,16,9,.88)}
 .theme-picker{position:relative}
 .theme-picker-menu{position:absolute;right:0;top:44px;width:224px;padding:9px;background:rgba(15,16,23,.97);border:1px solid rgba(255,255,255,.12);border-radius:14px;box-shadow:0 18px 55px rgba(0,0,0,.48);backdrop-filter:blur(22px);z-index:500;display:none}
 .theme-picker-menu.open{display:block;animation:themeMenuIn .16s ease-out}
@@ -195,7 +181,6 @@ body[data-theme="forest"] nav{background:rgba(7,16,9,.88)}
 .theme-swatch{width:27px;height:27px;flex:none;border-radius:8px;border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 .theme-option-check{margin-left:auto;color:#e5c58a;opacity:0}
 .theme-option[aria-checked="true"] .theme-option-check{opacity:1}
-body[data-theme="thanksgiving"] .theme-picker-menu{background:rgba(31,19,13,.98);border-color:rgba(217,119,50,.28)}
 body[data-theme="christmas"] .theme-picker-menu{background:rgba(10,27,21,.98);border-color:rgba(184,61,75,.3)}
 @media(max-width:600px){.theme-picker-menu{right:-48px;width:210px}}
 
@@ -207,37 +192,19 @@ body[data-theme="christmas"] .theme-picker-menu{background:rgba(10,27,21,.98);bo
 @keyframes seasonFall{0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}8%{opacity:var(--opacity)}85%{opacity:var(--opacity)}100%{transform:translate3d(var(--drift),115vh,0) rotate(var(--spin));opacity:0}}
 .seasonal-hero-art{isolation:isolate;}
 .seasonal-hero-art .moon,.seasonal-hero-art .moon-ring,.seasonal-hero-art .moon-ring2{display:none;}
-.seasonal-pumpkin,.seasonal-tree{display:none;position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);}
-.seasonal-pumpkin{width:210px;height:164px;border-radius:48% 48% 44% 44%;background:radial-gradient(ellipse at 34% 24%,rgba(255,224,158,.95),transparent 17%),repeating-linear-gradient(90deg,rgba(105,43,19,.18) 0 7%,rgba(255,183,91,.08) 10% 17%,rgba(94,37,18,.25) 21% 24%),linear-gradient(145deg,#ffbd68 0%,#e8792f 42%,#9f3d20 100%);box-shadow:inset 12px 4px 20px rgba(255,238,191,.24),inset -18px -18px 25px rgba(74,24,12,.42),0 28px 60px rgba(0,0,0,.4),0 0 75px var(--season-glow);animation:seasonalFloat 6s ease-in-out infinite;}
-.seasonal-pumpkin:before,.seasonal-pumpkin:after{content:'';position:absolute;top:5px;bottom:3px;width:38%;border-radius:50%;border:2px solid rgba(111,45,17,.17);box-shadow:inset 5px 0 12px rgba(255,224,163,.16);}
-.seasonal-pumpkin:before{left:13%;}.seasonal-pumpkin:after{right:13%;}
-.pumpkin-stem{position:absolute;z-index:2;width:22px;height:38px;left:calc(50% - 11px);top:-28px;border-radius:45% 45% 20% 20%;background:linear-gradient(90deg,#394b25,#718343 50%,#26391e);transform:rotate(7deg);}
-.pumpkin-leaf{position:absolute;z-index:3;width:52px;height:23px;left:calc(50% + 5px);top:-22px;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#a7a64f,#465e2b);transform:rotate(-24deg);}
-.seasonal-tree{width:250px;height:285px;filter:drop-shadow(0 24px 28px rgba(0,0,0,.4)) drop-shadow(0 0 38px var(--season-glow));animation:seasonalFloat 7s ease-in-out infinite;}
-.seasonal-tree:before,.seasonal-tree:after,.seasonal-tree i{content:'';position:absolute;left:50%;transform:translateX(-50%);clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(105deg,#0b4a35,#16734c 52%,#073c2c);}
-.seasonal-tree:before{top:28px;width:115px;height:120px;}.seasonal-tree:after{top:82px;width:180px;height:140px;background:linear-gradient(105deg,#0b573b,#167d50 55%,#06422f);}.seasonal-tree i:nth-of-type(1){top:145px;width:245px;height:130px;background:linear-gradient(105deg,#0a4a34,#126b46 55%,#063a2b);}
 .tree-trunk{position:absolute;left:calc(50% - 13px);bottom:0;width:26px;height:48px;background:linear-gradient(90deg,#58331e,#a56a3b,#50301e);}
 .tree-star{position:absolute;z-index:4;top:0;left:50%;transform:translateX(-50%);font-size:36px;color:#f8d98a;text-shadow:0 0 12px #ffda82,0 0 32px #e4b95f;}
-.seasonal-tree b{position:absolute;z-index:3;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff2cb,#e6b74e 45%,#a66a26);box-shadow:0 0 14px rgba(255,209,113,.65);}
-.seasonal-tree b:nth-of-type(1){top:102px;left:91px}.seasonal-tree b:nth-of-type(2){top:167px;left:164px;background:radial-gradient(circle at 30% 25%,#ffe0e0,#d34d56 50%,#7b202d)}.seasonal-tree b:nth-of-type(3){top:210px;left:75px;background:radial-gradient(circle at 30% 25%,#ffe0e0,#d34d56 50%,#7b202d)}
 .seasonal-art-caption{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);white-space:nowrap;font:9px 'Space Mono',monospace;letter-spacing:3px;color:var(--season-highlight);opacity:.82;}
 @keyframes seasonalFloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
-body[data-theme="thanksgiving"]{--season-border:rgba(241,170,99,.3);--season-pill:rgba(105,48,25,.38);--season-highlight:#f3b66f;--season-shadow:rgba(190,91,42,.12);--season-glow:rgba(227,117,48,.23);}
 body[data-theme="christmas"]{--season-border:rgba(220,188,126,.3);--season-pill:rgba(17,68,48,.42);--season-highlight:#e8ce91;--season-shadow:rgba(37,130,87,.16);--season-glow:rgba(220,187,112,.2);}
-body[data-theme="forest"]{--season-border:rgba(139,212,154,.25);--season-pill:rgba(25,78,43,.35);--season-highlight:#a5dcae;--season-shadow:rgba(54,125,69,.12);--season-glow:rgba(76,165,101,.2);}
 body[data-theme="classic"]{--season-border:rgba(160,184,255,.25);--season-pill:rgba(40,54,100,.3);--season-highlight:#c8d8ff;--season-shadow:rgba(80,100,200,.12);--season-glow:rgba(100,120,220,.2);}
-body[data-theme="thanksgiving"] .seasonal-pumpkin{display:block;}
-body[data-theme="christmas"] .seasonal-tree{display:block;}
-body[data-theme="forest"] .seasonal-tree{display:block;filter:hue-rotate(18deg) saturate(.8) drop-shadow(0 24px 28px rgba(0,0,0,.4));}
 body[data-theme="classic"] .seasonal-hero-art .moon{display:block;width:220px;height:220px;}
 body[data-theme="classic"] .seasonal-hero-art .moon-ring,body[data-theme="classic"] .seasonal-hero-art .moon-ring2{display:block;}
-body[data-theme="thanksgiving"] .hero-title .dim{color:#a96c45;}
 body[data-theme="christmas"] .hero-title .dim{color:#719b83;}
-body[data-theme="thanksgiving"] .quick-card,body[data-theme="thanksgiving"] .gotd,body[data-theme="thanksgiving"] .stat{box-shadow:inset 0 1px rgba(255,220,180,.035),0 14px 35px rgba(0,0,0,.14);}
 body[data-theme="christmas"] .quick-card,body[data-theme="christmas"] .gotd,body[data-theme="christmas"] .stat{box-shadow:inset 0 1px rgba(220,255,230,.035),0 14px 35px rgba(0,0,0,.16);}
-@media(max-width:900px){.seasonal-pumpkin{transform:translate(-50%,-50%) scale(.82)}.seasonal-tree{transform:translate(-50%,-50%) scale(.82)}}
-@media(max-width:600px){.seasonal-art-caption{font-size:8px;letter-spacing:2px}.seasonal-pumpkin{transform:translate(-50%,-50%) scale(.72)}.seasonal-tree{transform:translate(-50%,-50%) scale(.72)}}
-@media(prefers-reduced-motion:reduce){.season-particle,.seasonal-pumpkin,.seasonal-tree{animation:none!important}}
+@media(max-width:900px){.seasonal-tree{transform:translate(-50%,-50%) scale(.82)}}
+@media(max-width:600px){.seasonal-art-caption{font-size:8px;letter-spacing:2px}.seasonal-tree{transform:translate(-50%,-50%) scale(.72)}}
+@media(prefers-reduced-motion:reduce){.season-particle,.seasonal-tree{animation:none!important}}
 
 
 /* Christmas 2026 */
@@ -247,7 +214,6 @@ body[data-theme="christmas"] .holiday-lights{display:flex;position:fixed;top:57p
 @keyframes holidayGlow{0%,100%{opacity:.65}50%{opacity:1}}
 body[data-theme="christmas"] .christmas-scene{display:block;width: min(360px,100%);position:absolute;inset:auto;animation:seasonalFloat 8s ease-in-out infinite}
 .christmas-scene svg{width:100%;overflow:visible}.tree-light{filter:drop-shadow(0 0 5px currentColor);animation:holidayGlow 3s infinite}
-body[data-theme="christmas"] .seasonal-tree{display:none}
 body[data-theme="christmas"] .season-particle{color:#e0f3ff;text-shadow:0 0 8px #b4d7ed}
 body[data-theme="christmas"] .holiday-countdown{display:inline-flex;color:#f1d49b;font:11px 'Space Mono',monospace;letter-spacing:1px;margin-bottom:20px;padding:8px 12px;border:1px solid #756044;border-radius:7px;background:#1c2921}
 body[data-theme="christmas"] .hero-title .dim{color:#f0d39a;text-shadow:0 0 30px #c69b4540}
@@ -255,7 +221,7 @@ body[data-theme="christmas"] .quick-card,body[data-theme="christmas"] .gotd,body
 @media(max-width:600px){body[data-theme="christmas"] .holiday-lights{top:51px}.holiday-lights i:nth-child(even){display:none}}
 @media(prefers-reduced-motion:reduce){.holiday-lights i,.christmas-scene,.tree-light{animation:none!important}}
 
-.personal-panel{border:1px solid var(--border);background:var(--bg2);border-radius:14px;padding:20px;margin-bottom:28px}.personal-panel h3{color:var(--moon);margin-bottom:12px}.personal-panel select,.personal-panel input[type=search]{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px;max-width:100%;font:inherit}.personal-panel button{cursor:pointer}.personal-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.personal-muted{color:var(--muted);font-size:13px}.no-cursor .cursor-dot,.no-cursor .cursor-ring,.no-cursor .cursor-trail{display:none!important}.quiet-motion #constellationCanvas,.quiet-motion #seasonCanvas,.quiet-motion #seasonalDecor{visibility:hidden}.quiet-motion .moon,.quiet-motion .moon-ring,.quiet-motion .moon-ring2,.quiet-motion .christmas-scene,.quiet-motion .seasonal-tree,.quiet-motion .seasonal-pumpkin,.quiet-motion .holiday-lights i,.quiet-motion .tree-light{animation:none!important}
+.personal-panel{border:1px solid var(--border);background:var(--bg2);border-radius:14px;padding:20px;margin-bottom:28px}.personal-panel h3{color:var(--moon);margin-bottom:12px}.personal-panel select,.personal-panel input[type=search]{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px;max-width:100%;font:inherit}.personal-panel button{cursor:pointer}.personal-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.personal-muted{color:var(--muted);font-size:13px}.no-cursor .cursor-dot,.no-cursor .cursor-ring,.no-cursor .cursor-trail{display:none!important}.quiet-motion #constellationCanvas,.quiet-motion #seasonCanvas,.quiet-motion #seasonalDecor{visibility:hidden}.quiet-motion .moon,.quiet-motion .moon-ring,.quiet-motion .moon-ring2,.quiet-motion .christmas-scene,.quiet-motion .seasonal-tree,.quiet-motion .quiet-motion .holiday-lights i,.quiet-motion .tree-light{animation:none!important}
 
 /* v3.4 compact dashboard */
 .hero{min-height:0;padding:38px 36px 26px;gap:32px;align-items:center}.hero-title{font-size:clamp(38px,5vw,62px);margin-bottom:10px}.hero-tag{margin-bottom:12px}.hero-desc{margin-bottom:16px;max-width:560px;min-height:24px}.hero-right{width:260px;height:260px}.holiday-countdown{margin-bottom:12px!important}.dashboard{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:24px 36px 20px;align-items:start}.dashboard .section-label{margin-bottom:10px}.dashboard .gotd{margin-bottom:0;padding:20px;min-height:112px}.dashboard .recently-played{margin-bottom:18px}.dashboard .personal-panel{margin:0;padding:18px}.dashboard .personal-row{margin:8px 0}.dashboard .personal-row select{flex:1;min-width:100px}.dashboard .stats-row{grid-column:1/-1;grid-template-columns:repeat(2,1fr);margin:0;gap:10px}.dashboard .stat{padding:10px;display:flex;align-items:center;justify-content:center;gap:12px}.dashboard .stat-n{font-size:20px;margin:0}.dashboard .personal-muted{line-height:1.5}.dashboard #favoriteList:empty,.dashboard #continueGame:empty{display:none}.dashboard #favoriteList{max-height:100px;overflow:auto}.dashboard #dailyPick{font-size:13px;color:var(--text)}#preferencesDialog{position:fixed;inset:0;margin:auto;width:min(440px,92vw);max-height:85vh;overflow:auto;background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:24px;z-index:10000}#preferencesDialog::backdrop{background:#0009;backdrop-filter:blur(5px)}.prefs-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}#personalOptions{display:grid;gap:14px;margin:20px 0}#personalOptions input{accent-color:var(--accent2)}button:focus-visible,a:focus-visible{outline:2px solid var(--accent3);outline-offset:3px}footer{padding:16px 36px}.hero-left{min-width:0}.hero-btns{margin-bottom:0}
@@ -266,12 +232,40 @@ body[data-theme="christmas"] .quick-card,body[data-theme="christmas"] .gotd,body
 body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 nav{flex-shrink:0}.hero{flex:1 0 auto;width:100%;min-height:clamp(390px,60vh,680px);padding-top:48px;padding-bottom:48px;gap:48px}.hero-right{width:320px;height:320px}.divider,.dashboard{width:100%}.dashboard{padding-top:16px;padding-bottom:18px}.dashboard-main:has(#recentSection[hidden]){display:none}.dashboard .recently-played[hidden]{display:none!important}footer{margin-top:auto;padding:8px 36px;min-height:36px;flex-shrink:0}footer span{font-size:11px!important}
 @media(max-width:650px){.hero{min-height:0;padding:36px 16px;gap:24px}.hero-right{width:210px;height:210px}.dashboard{padding:12px 16px}footer{padding:8px 16px;flex-direction:row;gap:8px}}
+
+/* v3.8 atmosphere refresh */
+body[data-theme="classic"]{--bg:#060919;--bg2:#10172b;--border:rgba(143,171,255,.17);--muted:#8d9ab9;--dim:#53658d;--accent2:#637ff0;--accent3:#b5c8ff;background:radial-gradient(ellipse at 76% 32%,#263d773d,transparent 42%),radial-gradient(ellipse at 18% 72%,#533d8830,transparent 48%),linear-gradient(150deg,#060919,#0a1024 65%,#060919);}
+body[data-theme="classic"] nav{background:rgba(6,9,25,.86)}
+body[data-theme="classic"] .hero-title .dim{color:#a7baff;text-shadow:0 0 35px #799aff45}
+body[data-theme="classic"] .seasonal-hero-art:not(.eclipse-mode) .moon{background:radial-gradient(circle at 30% 26%,#e0e9ff70,transparent 32%),radial-gradient(circle at 67% 62%,#7d92bf40,transparent 24%),linear-gradient(135deg,#7c91bf,#35476e 45%,#10182d 85%);box-shadow:inset -28px -18px 48px #020617bb,inset 8px 8px 22px #dce8ff40,0 0 35px #a0bbff30,0 0 110px #668cff35;}
+body[data-theme="classic"] .moon-ring,body[data-theme="classic"] .moon-ring2{border-color:#9bb8ff45}
+body[data-theme="classic"] .btn-main{background:linear-gradient(135deg,#647ff0,#425cc4)}
+body[data-theme="classic"] .stat{background:linear-gradient(145deg,#17213b,#0c1225)}
+body[data-theme="christmas"]{--muted:#a0b6aa;background:radial-gradient(ellipse at 77% 33%,#b7894230,transparent 34%),radial-gradient(ellipse at 15% 15%,#237c5933,transparent 45%),radial-gradient(ellipse at 95% 70%,#7b263025,transparent 45%),#07110e}
+body[data-theme="christmas"] .christmas-scene{filter:drop-shadow(0 0 28px #e6c77c26) drop-shadow(0 20px 24px #0005)}
+body[data-theme="christmas"] .holiday-countdown{box-shadow:0 0 20px #d9b66e15}
+
+/* v3.9 isolated seasonal artwork */
+body[data-theme="classic"] .christmas-scene,body[data-theme="classic"] .holiday-lights,body[data-theme="classic"] .holiday-countdown{display:none!important}
+body[data-theme="christmas"] .hero-right .moon,body[data-theme="christmas"] .hero-right .moon-ring,body[data-theme="christmas"] .hero-right .moon-ring2,body[data-theme="christmas"] .hero-right::before{display:none!important}
+body[data-theme="classic"] .seasonal-hero-art:not(.eclipse-mode) .moon{width: min(74%,250px);height:auto;aspect-ratio:1;flex:none;border-radius:50%;background:radial-gradient(circle at 32% 30%,#c2cadb 0%,#929eb5 24%,#626e87 49%,#303b53 72%,#101827 96%);box-shadow:inset -22px -18px 40px #080e20a0,inset 5px 5px 14px #e4edff40,0 0 55px #789aff30;overflow:hidden}
+body[data-theme="classic"] .seasonal-hero-art:not(.eclipse-mode) .moon::before{inset:0;width:100%;height:100%;border-radius:50%;box-shadow:none;background:radial-gradient(ellipse at 29% 30%,#3c48684d 0%,#3c48684d 5%,#dce4f32b 6%,transparent 8%),radial-gradient(ellipse at 57% 47%,#39445d55 0%,#39445d55 9%,transparent 12%),radial-gradient(ellipse at 36% 72%,#35415a55 0%,#35415a55 5%,transparent 8%),radial-gradient(ellipse at 72% 23%,#53617b55 0%,#53617b55 4%,transparent 7%),radial-gradient(ellipse at 68% 76%,#18243b55 0%,transparent 10%)}
+body[data-theme="classic"] .moon-ring,body[data-theme="classic"] .moon-ring2{width:95%;height:32%;border:1px solid #a9bdff38;animation:none;transform:translate(-50%,-50%) rotate(-24deg)}
+body[data-theme="classic"] .moon-ring2{width:105%;height:38%;transform:translate(-50%,-50%) rotate(18deg);opacity:.5}
+
+/* v4.1 stylized lunar artwork */
+body[data-theme="classic"] .seasonal-hero-art:not(.eclipse-mode) .moon{width:min(78%,285px);height:auto;aspect-ratio:1;overflow:hidden;background:radial-gradient(ellipse at 24% 18%,#a7b9da 0%,#7587ad 28%,#4a5b80 52%,#27334f 75%,#10182d 100%);box-shadow:0 0 42px #789aff25;isolation:isolate}
+body[data-theme="classic"] .seasonal-hero-art:not(.eclipse-mode) .moon::before{display:block;inset:0;width:100%;height:100%;box-shadow:none;background:radial-gradient(ellipse at 28% 32%,#34476566 0 8%,#b0c1df25 9% 10%,transparent 12%),radial-gradient(ellipse at 60% 24%,#35486755 0 4%,#b0c1df22 5% 6%,transparent 8%),radial-gradient(ellipse at 48% 58%,#25375466 0 13%,#9fb3d52a 14% 15%,transparent 17%),radial-gradient(ellipse at 22% 70%,#34476555 0 5%,transparent 7%),radial-gradient(ellipse at 76% 48%,#24324e66 0 6%,transparent 8%);opacity:.85}
+body[data-theme="classic"] .seasonal-hero-art:not(.eclipse-mode) .moon::after{content:'';position:absolute;inset:0;border-radius:50%;background:linear-gradient(125deg,transparent 30%,#10182d12 55%,#080e20a0 100%);pointer-events:none}
+body[data-theme="classic"] .moon-ring,body[data-theme="classic"] .moon-ring2{opacity:.35;border-color:#9bb8ff55;z-index:-1}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#04040a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Luna">
-</head>
+<script>window.lunaOptions={};try{window.lunaOptions=JSON.parse(localStorage.getItem('luna_personal_v1')||'{}')||{};}catch(e){}</script><style>
+body.hide-snow #seasonCanvas,body.hide-snow #seasonalDecor,body.hide-stars #constellationCanvas,body.hide-decor .holiday-lights,body.hide-trail .cursor-trail{display:none!important}
+</style></head>
 <body data-theme="christmas">
 <div id="introScreen">
   <div class="intro-logo">LUNA</div>
@@ -292,6 +286,7 @@ nav{flex-shrink:0}.hero{flex:1 0 auto;width:100%;min-height:clamp(390px,60vh,680
       <a href="index.html" class="active">home</a>
       <a href="singlefile.html">games</a>
       <a href="browse.html">browse</a>
+      <a href="chat.html">chat</a>
       <a href="suggestions.html">suggestions</a>
       <a href="settings.html">settings</a>
     </div>
@@ -304,10 +299,8 @@ nav{flex-shrink:0}.hero{flex:1 0 auto;width:100%;min-height:clamp(390px,60vh,680
       <button class="theme-btn" id="themeBtn" type="button" title="Choose appearance" aria-label="Choose appearance" aria-haspopup="true" aria-expanded="false">🎄</button>
       <div class="theme-picker-menu" id="themePickerMenu" role="radiogroup" aria-label="Choose a theme">
         <div class="theme-picker-heading">Choose your atmosphere</div>
-        <button class="theme-option" type="button" data-theme-choice="thanksgiving" role="radio" aria-checked="false"><span class="theme-swatch" style="background:linear-gradient(135deg,#d97732,#7d3425 55%,#f0bd72)"></span><span>Thanksgiving</span><span class="theme-option-check">✓</span></button>
         <button class="theme-option" type="button" data-theme-choice="christmas" role="radio" aria-checked="true"><span class="theme-swatch" style="background:linear-gradient(135deg,#176342,#b83d4b 58%,#d9b66e)"></span><span>Christmas</span><span class="theme-option-check">✓</span></button>
-        <button class="theme-option" type="button" data-theme-choice="forest" role="radio" aria-checked="false"><span class="theme-swatch" style="background:linear-gradient(135deg,#173f27,#4b9b62)"></span><span>Evergreen</span><span class="theme-option-check">✓</span></button>
-        <button class="theme-option" type="button" data-theme-choice="classic" role="radio" aria-checked="false"><span class="theme-swatch" style="background:linear-gradient(135deg,#080812,#7090ff)"></span><span>Midnight</span><span class="theme-option-check">✓</span></button>
+        <button class="theme-option" type="button" data-theme-choice="classic" role="radio" aria-checked="false"><span class="theme-swatch" style="background:linear-gradient(135deg,#080812,#7090ff)"></span><span>Luna Classic</span><span class="theme-option-check">✓</span></button>
       </div>
     </div>
   </div>
@@ -316,6 +309,7 @@ nav{flex-shrink:0}.hero{flex:1 0 auto;width:100%;min-height:clamp(390px,60vh,680
   <a href="index.html" onclick="closeMobileMenu()">home</a>
   <a href="singlefile.html" onclick="closeMobileMenu()">games</a>
   <a href="browse.html" onclick="closeMobileMenu()">browse</a>
+  <a href="chat.html" onclick="closeMobileMenu()">chat</a>
   <a href="suggestions.html" onclick="closeMobileMenu()">suggestions</a>
   <a href="settings.html" onclick="closeMobileMenu()">settings</a>
 </div>
@@ -324,6 +318,11 @@ nav{flex-shrink:0}.hero{flex:1 0 auto;width:100%;min-height:clamp(390px,60vh,680
     <div style="font-family:'Space Mono',monospace; font-size:10px; color:#7090ff; letter-spacing:3px; text-transform:uppercase; margin-bottom:16px;">// what's new</div>
     <div style="font-size:22px; font-weight:700; color:#e8eeff; margin-bottom:20px;">Luna Updates</div>
     <div style="display:flex; flex-direction:column; gap:16px;">
+      <div style="border-left:2px solid #7090ff;padding-left:16px"><div style="font:11px Space Mono,monospace;color:#7090ff;margin-bottom:6px">v4.4 — LUNAR LOUNGE</div><div>Public, moderated community channels.</div></div><div style="border-left:2px solid #7090ff;padding-left:16px"><div style="font:11px Space Mono,monospace;color:#7090ff;margin-bottom:6px">v4.3 — PERSONAL PREFERENCES · DEC 10, 2026</div><div>Theme previews, performance presets, individual effects and portable settings.</div></div><div style="border-left:2px solid #7090ff;padding-left:16px"><div style="font:11px Space Mono,monospace;color:#7090ff;margin-bottom:6px">v4.2 — COMMUNITY HUB · DEC 10, 2026</div><div>Redesigned suggestions with search, filters, development statuses and owner responses.</div></div>
+      <div style="border-left:2px solid #7090ff;padding-left:16px"><div style="font:11px Space Mono,monospace;color:#7090ff;margin-bottom:6px">v4.1 — STYLIZED MOON · DEC 10, 2026</div><div style="font-size:14px;line-height:1.6">Softer illustrated lunar artwork with muted blue shading and subtle craters.</div></div>
+      <div style="border-left:2px solid #7090ff;padding-left:16px"><div style="font:11px Space Mono,monospace;color:#7090ff;margin-bottom:6px">v4.0 — LUNAR SURFACE · DEC 10, 2026</div><div style="font-size:14px;line-height:1.6">New textured lunar terrain, natural shadows and subtle orbital lighting.</div></div>
+      <div style="border-left:2px solid #7090ff;padding-left:16px"><div style="font:11px Space Mono,monospace;color:#7090ff;margin-bottom:6px">v3.9 — CLASSIC THEME FIX · DEC 10, 2026</div><div style="font-size:14px;line-height:1.6">Removed leftover tree artwork from Classic, refined moon shading and orbital rings, and separated seasonal artwork.</div></div>
+      <div style="border-left:2px solid #7090ff;padding-left:16px"><div style="font:11px Space Mono,monospace;color:#7090ff;margin-bottom:6px">v3.8 — THEME REFRESH · DEC 10, 2026</div><div style="font-size:14px;line-height:1.6">Refreshed Luna Classic with nebula lighting and a brighter moon, polished Christmas lighting, and retired Evergreen and Thanksgiving.</div></div>
       <div style="border-left:2px solid #7090ff;padding-left:16px"><div style="font:11px Space Mono,monospace;color:#7090ff;margin-bottom:6px">v3.7 — HOMEPAGE POLISH · DEC 10, 2026</div><div style="font-size:14px;line-height:1.6">Expanded the main area, slimmed the footer, hid empty recently played sections, and improved online presence requests.</div></div>
       <div style="border-left:2px solid #7090ff;padding-left:16px"><div style="font:11px Space Mono,monospace;color:#7090ff;margin-bottom:6px">v3.6 — LUNA DISCOVERIES · DEC 10, 2026</div><div style="font-size:14px;line-height:1.6">Removed homepage game search and its shortcut. Surprise Me now reveals space facts, hidden messages and theme discoveries instead of games.</div></div>
       <div style="border-left:2px solid #7090ff;padding-left:16px"><div style="font:11px Space Mono,monospace;color:#7090ff;margin-bottom:6px">v3.5 — SIMPLIFIED HOMEPAGE · DEC 10, 2026</div><div style="font-size:14px;line-height:1.6">Removed the redundant game library and Game of the Day. Updated visitor counter requests and simplified the homepage.</div></div>
@@ -412,8 +411,7 @@ nav{flex-shrink:0}.hero{flex:1 0 auto;width:100%;min-height:clamp(390px,60vh,680
     <div class="moon-ring"></div>
     <div class="moon-ring2"></div>
     <div class="moon"></div>
-    <div class="seasonal-pumpkin" aria-hidden="true"><span class="pumpkin-stem"></span><span class="pumpkin-leaf"></span></div>
-    <div class="seasonal-tree" aria-hidden="true"><span class="tree-star">✦</span><span class="tree-trunk"></span><i></i><i></i><i></i><b></b><b></b><b></b></div>
+
     <div class="christmas-scene" aria-hidden="true"><svg viewBox="0 0 340 350" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pine" x2="1" y2=".5"><stop stop-color="#0c382c"/><stop offset=".5" stop-color="#32845b"/><stop offset="1" stop-color="#103d31"/></linearGradient><radialGradient id="halo"><stop stop-color="#f5d28a" stop-opacity=".22"/><stop offset="1" stop-color="#f5d28a" stop-opacity="0"/></radialGradient></defs><circle cx="170" cy="150" r="150" fill="url(#halo)"/><ellipse cx="170" cy="310" rx="142" ry="17" fill="#d9eee8" opacity=".14"/><rect x="157" y="260" width="26" height="46" rx="5" fill="#79503a"/><path d="M170 180 Q 121.0 245 30 285 Q170 305 310 285 Q 219.0 245 170 180Z" fill="url(#pine)" stroke="#80b69a" stroke-opacity=".2"/><path d="M170 130 Q 129.75 195 55 235 Q170 255 285 235 Q 210.25 195 170 130Z" fill="url(#pine)" stroke="#80b69a" stroke-opacity=".2"/><path d="M170 77 Q 139.9 142 84 182 Q170 202 256 182 Q 200.1 142 170 77Z" fill="url(#pine)" stroke="#80b69a" stroke-opacity=".2"/><path d="M170 28 Q 150.05 93 113 133 Q170 153 227 133 Q 189.95 93 170 28Z" fill="url(#pine)" stroke="#80b69a" stroke-opacity=".2"/><g fill="none" stroke="#e9c47b" stroke-width="2.5" opacity=".85"><path d="M126 104 Q170 145 210 113"/><path d="M100 164 Q170 214 238 172"/><path d="M67 225 Q170 285 270 231"/></g><path d="M170 8l7 16 18 2-14 12 4 18-15-9-15 9 4-18-14-12 18-2z" fill="#ffe2a1" class="tree-light"/><circle cx="155" cy="85" r="5" fill="#ffdb8d" class="tree-light" style="animation-delay:0.0s"/><circle cx="190" cy="119" r="6" fill="#ef7780" class="tree-light" style="animation-delay:0.37s"/><circle cx="135" cy="145" r="7" fill="#ef7780" class="tree-light" style="animation-delay:0.74s"/><circle cx="205" cy="160" r="5" fill="#a8d7ff" class="tree-light" style="animation-delay:1.1099999999999999s"/><circle cx="170" cy="190" r="7" fill="#ffdb8d" class="tree-light" style="animation-delay:1.48s"/><circle cx="112" cy="209" r="6" fill="#a8d7ff" class="tree-light" style="animation-delay:1.85s"/><circle cx="232" cy="219" r="7" fill="#ef7780" class="tree-light" style="animation-delay:2.2199999999999998s"/><circle cx="145" cy="251" r="6" fill="#ffdb8d" class="tree-light" style="animation-delay:2.59s"/><circle cx="195" cy="260" r="5" fill="#a8d7ff" class="tree-light" style="animation-delay:2.96s"/><circle cx="84" cy="250" r="5" fill="#ef7780" class="tree-light" style="animation-delay:3.33s"/><g><rect x="56" y="276" width="55" height="37" rx="4" fill="#a83b4b"/><path d="M83 276v37M56 286h55" stroke="#f2d293" stroke-width="6"/><rect x="223" y="267" width="51" height="46" rx="4" fill="#d5b16b"/><path d="M248 267v46M223 280h51" stroke="#8c3441" stroke-width="6"/><rect x="112" y="290" width="38" height="25" rx="3" fill="#387e65"/><path d="M131 290v25" stroke="#e8d5a5" stroke-width="5"/></g></svg></div><div class="seasonal-art-caption" id="seasonalArtCaption"></div>
   </div>
 </section>
@@ -437,7 +435,7 @@ nav{flex-shrink:0}.hero{flex:1 0 auto;width:100%;min-height:clamp(390px,60vh,680
     <div class="personal-muted" id="serviceStatus" role="status">Checking services…</div>
 <a class="btn-sec" href="settings.html">More settings</a></dialog>
 <footer>
-  <span style="font-family:'Space Mono',monospace; font-size:12px; color:var(--muted);">// luna <span style="color:var(--dim)">v3.7</span></span>
+  <span style="font-family:'Space Mono',monospace; font-size:12px; color:var(--muted);">// luna <span style="color:var(--dim)">v4.4</span></span>
   <div style="display:flex; gap:16px; align-items:center;">
     
     <span style="color:var(--dim); font-size:12px; font-family:'Space Mono',monospace;">made this myself</span>
@@ -722,6 +720,7 @@ const TYPING_QUOTES = [
 (function() {
   const el = document.getElementById('typing-quote');
   if (!el) return;
+  if(window.lunaOptions.quotes===false){el.textContent='Welcome to Luna.';return;}
   let charIndex = 0;
   let isDeleting = false;
   // Start on a random quote each page load
@@ -779,7 +778,7 @@ const GAMES = [
 ];
 // INTRO
 const introScreen = document.getElementById('introScreen');
-if (sessionStorage.getItem('luna_visited')) {
+if (window.lunaOptions.intro===false || sessionStorage.getItem('luna_visited')) {
   introScreen.style.display = 'none';
 } else {
   sessionStorage.setItem('luna_visited', '1');
@@ -821,7 +820,7 @@ document.addEventListener('mousemove', e => {
   cursorDot.style.left = mx + 'px';
   cursorDot.style.top = my + 'px';
   const now = Date.now();
-  if (now - lastTrail > 50) {
+  if (window.lunaOptions.trail!==false && !document.body.classList.contains('no-cursor') && now - lastTrail > 50) {
     lastTrail = now;
     const t = document.createElement('div');
     t.className = 'cursor-trail';
@@ -843,11 +842,9 @@ const themeBtn = document.getElementById('themeBtn');
 const themeMenu = document.getElementById('themePickerMenu');
 const themePicker = document.getElementById('themePicker');
 const seasonalDecor = document.getElementById('seasonalDecor');
-const themeIcons = { thanksgiving: '🍂', christmas: '🎄', forest: '🌲', classic: '🌙' };
+const themeIcons = { christmas: '🎄', classic: '🌙' };
 const seasonalCopy = {
-  thanksgiving: { caption: 'GATHER · PLAY · UNWIND', particles: ['🍂','🍁','✦','🍃'] },
   christmas: { kicker: 'WINTER LIGHTS · HOLIDAY MODE', caption: '', particles: ['❄','✧','❅','✦'] },
-  forest: { kicker: 'THE GREAT OUTDOORS · CALM MODE', caption: 'TAKE A BREATH · THEN PLAY', particles: ['🌿','✦','🍃'] },
   classic: { kicker: 'A LITTLE SPACE · A LOT TO PLAY', caption: 'EXPLORE YOUR UNIVERSE', particles: ['✦','·','✧'] }
 };
 function buildSeasonalDecor(theme) {
@@ -855,7 +852,7 @@ function buildSeasonalDecor(theme) {
   seasonalDecor.innerHTML = '';
   if (theme === 'classic') return;
   const copy = seasonalCopy[theme];
-  const count = theme === 'thanksgiving' ? 19 : theme === 'christmas' ? 42 : 13;
+  const count = 42;
   for (let i = 0; i < count; i++) {
     const particle = document.createElement('span');
     particle.className = 'season-particle';
@@ -871,7 +868,7 @@ function buildSeasonalDecor(theme) {
   }
 }
 function applyLunaTheme(theme) {
-  const validThemes = ['thanksgiving', 'christmas', 'forest', 'classic'];
+  const validThemes = ['christmas', 'classic'];
   const selected = validThemes.includes(theme) ? theme : 'christmas';
   document.body.dataset.theme = selected;
   themeBtn.textContent = themeIcons[selected];
@@ -884,7 +881,7 @@ function applyLunaTheme(theme) {
   if (caption) caption.textContent = copy.caption;
   buildSeasonalDecor(selected);
   try { localStorage.setItem('luna_seasonal_theme', selected); } catch (e) {}
-  const themeColor = { thanksgiving: '#120b08', christmas: '#07110e', forest: '#071009', classic: '#04040a' }[selected];
+  const themeColor = { christmas: '#07110e', classic: '#060919' }[selected];
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute('content', themeColor);
 }
@@ -1051,10 +1048,10 @@ changelogBtn.addEventListener('click', () => {
   document.getElementById('changelogModal').style.display = 'flex';
 });
 // Show changelog on first visit
-if (!localStorage.getItem('luna_changelog_v3_7')) {
+if (window.lunaOptions.updates!==false && !localStorage.getItem('luna_changelog_v4_3')) {
   setTimeout(() => {
     document.getElementById('changelogModal').style.display = 'flex';
-    localStorage.setItem('luna_changelog_v3_7', '1');
+    localStorage.setItem('luna_changelog_v4_3', '1');
   }, 2000);
 }
 const LOFI_TRACKS = [
@@ -1225,6 +1222,7 @@ document.querySelectorAll('a[href]').forEach(link => {
   const href = link.getAttribute('href');
   if (!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('javascript')) return;
   link.addEventListener('click', e => {
+    if(window.lunaOptions.transitions===false || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;
     e.preventDefault();
     const overlay = document.getElementById('pageTransition');
     overlay.style.opacity = '1';
@@ -1379,7 +1377,7 @@ drawSeason();
 // LUNA EASTER EGGS
 let lastSurprise = -1;
 function lunaSurprise() {
-  const themes = ['classic','forest','christmas','thanksgiving'].filter(t=>t!==document.body.dataset.theme);
+  const themes = ['classic','christmas'].filter(t=>t!==document.body.dataset.theme);
   const choices = [
     ['🌌','Cosmic postcard','A day on Venus lasts longer than its year.'],
     ['☄️','Comet sighting','A little visitor from the edge of the solar system.'],
@@ -1426,5 +1424,5 @@ fetch('https://cosmoshub.alrmax1290.workers.dev/count',{cache:'no-store'}).then(
 const repeat=button('Repeat off',()=>{lofiAudio.loop=!lofiAudio.loop;repeat.textContent=lofiAudio.loop?'Repeat on':'Repeat off';});$('musicShuffle').after(repeat);try{const v=localStorage.getItem('luna_music_volume');if(v!==null&&Number(v)>=0&&Number(v)<=1){lofiAudio.volume=Number(v);$('musicVolume').value=v;}}catch(e){}$('musicVolume').addEventListener('input',()=>{try{localStorage.setItem('luna_music_volume',$('musicVolume').value);}catch(e){}});
 })();
 </script>
-</body>
+<script>for(const k of ['snow','stars','decor','trail'])document.body.classList.toggle('hide-'+k,window.lunaOptions[k]===false);</script><a href="chat.html" style="position:fixed;bottom:64px;right:22px;z-index:90;background:#263b65;color:white;padding:12px 19px;border:1px solid #7090ff;border-radius:28px;font:600 14px Space Grotesk,sans-serif;text-decoration:none;box-shadow:0 6px 24px #0006">◉ Lunar Lounge</a></body>
 </html>

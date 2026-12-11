@@ -176,6 +176,23 @@ footer {
   .page { padding: 32px 18px; }
   .setting-row { flex-direction: column; align-items: flex-start; gap: 10px; }
 }
+/* Refreshed settings layout */
+body { color-scheme: dark; display: flex; flex-direction: column; background: radial-gradient(ellipse at 75% 0%, #192442, transparent 55%), var(--bg); }
+body[data-theme="christmas"] { --bg: #07130f; --bg2: #10231b; --accent2: #73bc94; --accent3: #a7e4bc; --muted: #a2b9aa; --dim: #385347; --border: #294638; background: radial-gradient(ellipse at 75% 0%, #294638, transparent 55%), var(--bg); }
+.page { width: 100%; max-width: 1050px; flex: 1; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+.page-label,.page-title,.intro,#notice { grid-column: 1/-1; margin: 0; }
+.page-title { font-size: clamp(30px,5vw,48px); letter-spacing: -2px; }
+.intro { color: var(--muted); line-height: 1.6; }
+#notice { color: var(--accent3); min-height: 1.3em; font-size: 13px; }
+.settings-group { margin: 0; align-self: start; border-radius: 16px; }
+.settings-group-label { color: var(--accent3); padding: 18px 20px; }
+.setting-desc { line-height: 1.5; color: var(--muted); }
+:root { --muted: #a0abc4; --border: #28324a; --bg2: #111728; }
+.toggle { display: inline-block; flex-shrink: 0; }
+.toggle:focus-within, :focus-visible { outline: 2px solid var(--accent3); outline-offset: 3px; }
+footer { margin-top: auto; padding: 12px; }
+@media(max-width: 800px) { .page { grid-template-columns: 1fr; } nav { height: auto; min-height: 58px; flex-wrap: wrap; padding: 12px 18px; } .nav-links { flex-wrap: wrap; } }
+.theme-previews{display:flex;gap:12px;padding:16px;background:var(--bg2)}.preview{flex:1;min-height:100px;border:1px solid var(--border);border-radius:10px;color:white;font-size:32px;cursor:pointer}.preview span{display:block;font:600 13px 'Space Grotesk',sans-serif}.preview.classic{background:radial-gradient(circle at 50% 20%,#34487b,#080d20 75%)}.preview.christmas{background:radial-gradient(circle at 50% 20%,#32634e,#091b16 75%)}body[data-theme=classic] .preview.classic,body[data-theme=christmas] .preview.christmas{outline:2px solid var(--accent3)}
 </style>
 </head>
 <body>
@@ -187,26 +204,26 @@ footer {
     <a href="singlefile.html">games</a>
     <a href="browse.html">browse</a>
     <a href="suggestions.html">suggestions</a>
-    <a href="settings.html">settings</a>
+    <a href="settings.html" class="active" aria-current="page">settings</a>
   </div>
 </nav>
 
 <div class="page">
   <div class="page-label">configure</div>
-  <div class="page-title">settings</div>
+  <div class="page-title">Make Luna yours.</div><p class="intro">Personalize your experience. Preferences are saved on this browser.</p><div id="notice" role="status" aria-live="polite"></div>
 
   <!-- APPEARANCE -->
   <div class="settings-group">
-    <div class="settings-group-label">appearance</div>
+    <div class="settings-group-label">appearance</div><div class="theme-previews"><button onclick="setTheme('classic')" class="preview classic">☾ <span>Classic</span></button><button onclick="setTheme('christmas')" class="preview christmas">✧ <span>Christmas</span></button></div>
     <div class="setting-row">
       <div class="setting-info">
         <div class="setting-name">Theme</div>
-        <div class="setting-desc">switch between dark navy and forest green</div>
+        <div class="setting-desc">Choose your Luna appearance. Changes apply immediately.</div>
       </div>
       <div class="setting-control">
         <select class="setting-select" id="themeSelect" onchange="setTheme(this.value)">
-          <option value="dark">🌙 dark</option>
-          <option value="alt">🌿 forest</option>
+          <option value="classic">🌙 Luna Classic</option>
+          <option value="christmas">🎄 Christmas</option>
         </select>
       </div>
     </div>
@@ -217,13 +234,29 @@ footer {
       </div>
       <div class="setting-control">
         <label class="toggle">
-          <input type="checkbox" id="cursorToggle" onchange="saveSetting('luna_cursor', this.checked)">
+          <input type="checkbox" id="cursorToggle" aria-label="Custom cursor" onchange="savePreference('cursor', this.checked)">
           <span class="toggle-slider"></span>
         </label>
       </div>
     </div>
   </div>
 
+  <div class="settings-group">
+    <div class="settings-group-label">performance</div>
+    <div class="setting-row">
+      <div class="setting-info"><div class="setting-name">Background animations</div><div class="setting-desc">Turn off homepage motion for a calmer experience.</div></div>
+      <label class="toggle"><input type="checkbox" id="motionToggle" aria-label="Background animations" onchange="savePreference('motion', this.checked)"><span class="toggle-slider"></span></label>
+    </div>
+  </div>
+  <div class="settings-group"><div class="settings-group-label">general preferences</div>
+
+
+
+<div class="setting-row"><div class="setting-info"><div class="setting-name">Loading screen</div><div class="setting-desc">Show or enable loading screen on the homepage.</div></div><label class="toggle"><input type="checkbox" id="pref-intro" aria-label="Loading screen" onchange="savePreference('intro',this.checked)"><span class="toggle-slider"></span></label></div>
+
+
+<div class="setting-row"><div class="setting-info"><div class="setting-name">Update notifications</div><div class="setting-desc">Show or enable update notifications on the homepage.</div></div><label class="toggle"><input type="checkbox" id="pref-updates" aria-label="Update notifications" onchange="savePreference('updates',this.checked)"><span class="toggle-slider"></span></label></div>
+</div>
   <!-- MUSIC -->
   <div class="settings-group">
     <div class="settings-group-label">music</div>
@@ -234,7 +267,7 @@ footer {
       </div>
       <div class="setting-control">
         <div class="music-player">
-          <button class="music-btn" id="playBtn" onclick="toggleMusic()">▶</button>
+          <button class="music-btn" aria-label="Play or pause music" id="playBtn" onclick="toggleMusic()">▶</button>
           <span class="music-track" id="trackName">chill beats</span>
         </div>
       </div>
@@ -245,68 +278,20 @@ footer {
         <div class="setting-desc">adjust music volume</div>
       </div>
       <div class="setting-control">
-        <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="30" oninput="setVolume(this.value)">
+        <input type="range" class="volume-slider" aria-label="Music volume" id="volumeSlider" min="0" max="100" value="30" oninput="setVolume(this.value)"><span id="volumeValue" class="key-badge">30%</span>
       </div>
     </div>
   </div>
 
-  <!-- STEALTH -->
-  <div class="settings-group">
-    <div class="settings-group-label">stealth</div>
-    <div class="setting-row">
-      <div class="setting-info">
-        <div class="setting-name">Tab cloak</div>
-        <div class="setting-desc">what the tab looks like to others</div>
-      </div>
-      <div class="setting-control">
-        <select class="setting-select" id="cloakSelect" onchange="setCloak(this.value)">
-          <option value="4">🌙 luna</option>
-          <option value="0">📚 google classroom</option>
-          <option value="1">📄 google docs</option>
-          <option value="2">🧠 khan academy</option>
-          <option value="3">📝 quizlet</option>
-        </select>
-      </div>
-    </div>
-    <div class="setting-row">
-      <div class="setting-info">
-        <div class="setting-name">Panic button</div>
-        <div class="setting-desc">press <span class="key-badge">F1</span> to instantly go to google</div>
-      </div>
-      <div class="setting-control">
-        <label class="toggle">
-          <input type="checkbox" id="panicToggle" checked onchange="saveSetting('luna_panic', this.checked)">
-          <span class="toggle-slider"></span>
-        </label>
-      </div>
-    </div>
-    <div class="setting-row">
-      <div class="setting-info">
-        <div class="setting-name">Camo mode</div>
-        <div class="setting-desc">instantly look like google classroom</div>
-      </div>
-      <div class="setting-control">
-        <button class="setting-btn" onclick="window.location.href='index.html#camo'">open camo</button>
-      </div>
-    </div>
-  </div>
-
+<button class="setting-btn" onclick="exportPrefs()">Export</button><button class="setting-btn" onclick="document.getElementById('importFile').click()">Import</button><input hidden type="file" id="importFile" accept=".json,application/json" onchange="importPrefs(this)"></div></div>
   <!-- DATA -->
   <div class="settings-group">
-    <div class="settings-group-label">data</div>
-    <div class="setting-row">
-      <div class="setting-info">
-        <div class="setting-name">Recently played</div>
-        <div class="setting-desc">clear your game history</div>
-      </div>
-      <div class="setting-control">
-        <button class="setting-btn danger" onclick="clearRecent()">clear history</button>
-      </div>
-    </div>
+    <div class="settings-group-label">reset</div>
+
     <div class="setting-row">
       <div class="setting-info">
         <div class="setting-name">Reset all settings</div>
-        <div class="setting-desc">restore everything to default</div>
+        <div class="setting-desc">Restore appearance and audio preferences; keep your votes and history.</div>
       </div>
       <div class="setting-control">
         <button class="setting-btn danger" onclick="resetAll()">reset</button>
@@ -320,28 +305,10 @@ footer {
     <div class="setting-row">
       <div class="setting-info">
         <div class="setting-name">Version</div>
-        <div class="setting-desc">luna v2.0</div>
+        <div class="setting-desc">luna v4.3</div>
       </div>
       <div class="setting-control">
-        <span class="key-badge">v2.0</span>
-      </div>
-    </div>
-    <div class="setting-row">
-      <div class="setting-info">
-        <div class="setting-name">Secret page</div>
-        <div class="setting-desc">you already found it probably</div>
-      </div>
-      <div class="setting-control">
-        <button class="setting-btn" onclick="window.location.href='secret.html'">visit</button>
-      </div>
-    </div>
-    <div class="setting-row">
-      <div class="setting-info">
-        <div class="setting-name">Keyboard shortcuts</div>
-        <div class="setting-desc">F1 = panic, Escape = close game, type "lunar" = easter egg</div>
-      </div>
-      <div class="setting-control">
-        <span class="key-badge">3 shortcuts</span>
+        <span class="key-badge">v4.3</span>
       </div>
     </div>
   </div>
@@ -356,129 +323,60 @@ footer {
 </audio>
 
 <script>
-// Load saved settings
-const themeSelect = document.getElementById('themeSelect');
-const cloakSelect = document.getElementById('cloakSelect');
-const cursorToggle = document.getElementById('cursorToggle');
-const panicToggle = document.getElementById('panicToggle');
-
-// Theme
-const savedTheme = localStorage.getItem('luna_theme') || 'dark';
-themeSelect.value = savedTheme;
-
-// Cloak
-const savedCloak = localStorage.getItem('luna_cloak') || '4';
-cloakSelect.value = savedCloak;
-
-// Cursor
-cursorToggle.checked = localStorage.getItem('luna_cursor') !== 'false';
-
-// Panic
-panicToggle.checked = localStorage.getItem('luna_panic') !== 'false';
-
-function setTheme(val) {
-  localStorage.setItem('luna_theme', val);
-  // Apply immediately if going back to home
+const $ = id => document.getElementById(id);
+function read(key, fallback) { try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; } }
+function write(key, value) { try { localStorage.setItem(key, value); return true; } catch { notify('Browser storage is unavailable.'); return false; } }
+function notify(message) { $('notice').textContent = message; }
+function preferences() { try { return JSON.parse(read('luna_personal_v1', '{}')) || {}; } catch { return {}; } }
+function savePreference(name, value) {
+  const prefs = preferences(); prefs[name] = value;
+  for (const k of ['snow','decor','stars','trail','quotes','transitions']) delete prefs[k];
+  if (write('luna_personal_v1', JSON.stringify(prefs))) notify('Preference saved.');
+  if (name === 'cursor') write('luna_cursor', String(value));
 }
-
-function setCloak(val) {
-  const cloaks = [
-    { title: 'Google Classroom', favicon: 'https://ssl.gstatic.com/classroom/favicon.png' },
-    { title: 'Google Docs', favicon: 'https://ssl.gstatic.com/docs/documents/images/kix-favicon7.ico' },
-    { title: 'Khan Academy', favicon: 'https://www.khanacademy.org/favicon.ico' },
-    { title: 'Quizlet', favicon: 'https://quizlet.com/favicon.ico' },
-    { title: 'Luna', favicon: 'favicon.png' },
-  ];
-  const cloak = cloaks[parseInt(val)];
-  document.title = cloak.title;
-  let link = document.querySelector("link[rel~='icon']");
-  if (!link) { link = document.createElement('link'); link.rel = 'icon'; document.head.appendChild(link); }
-  link.href = cloak.favicon;
-  localStorage.setItem('luna_cloak', val);
+function setTheme(value) {
+  value = value === 'classic' ? 'classic' : 'christmas';
+  document.body.dataset.theme = value;
+  $('themeSelect').value = value;
+  write('luna_christmas_2026', '1');
+  if (write('luna_seasonal_theme', value)) notify('Theme saved.');
 }
-
-function saveSetting(key, val) {
-  localStorage.setItem(key, val);
+const audio = $('lofiAudio');
+const playBtn = $('playBtn');
+async function toggleMusic() {
+  if (!audio.paused) { audio.pause(); return; }
+  try { await audio.play(); } catch { notify('Music unavailable. Try the radio on the homepage.'); }
 }
-
-// Music
-const audio = document.getElementById('lofiAudio');
-const playBtn = document.getElementById('playBtn');
-const volumeSlider = document.getElementById('volumeSlider');
-let playing = false;
-
-audio.volume = (parseInt(volumeSlider.value) / 100);
-
-function toggleMusic() {
-  if (playing) {
-    audio.pause();
-    playBtn.textContent = '▶';
-    playing = false;
-  } else {
-    audio.play().catch(() => {});
-    playBtn.textContent = '⏸';
-    playing = true;
-  }
-}
-
-function setVolume(val) {
-  audio.volume = val / 100;
-  localStorage.setItem('luna_volume', val);
-}
-
-// Load saved volume
-const savedVol = localStorage.getItem('luna_volume');
-if (savedVol) { volumeSlider.value = savedVol; audio.volume = savedVol / 100; }
-
-// Panic key
-document.addEventListener('keydown', e => {
-  if (e.key === 'F1' && localStorage.getItem('luna_panic') !== 'false') {
-    e.preventDefault();
-    window.location.href = 'https://google.com';
-  }
-});
-
-function clearRecent() {
-  localStorage.removeItem('luna_recent');
-  localStorage.removeItem('cosmos_recent');
-  alert('history cleared!');
+function syncPlayer() { playBtn.textContent = audio.paused ? '▶' : '⏸'; $('trackName').textContent = audio.paused ? 'chill beats' : 'Now playing'; }
+audio.addEventListener('play', syncPlayer);
+audio.addEventListener('pause', syncPlayer);
+audio.addEventListener('error', () => { syncPlayer(); notify('Music unavailable.'); });
+function setVolume(value) {
+  audio.volume = Math.max(0, Math.min(1, Number(value) / 100));
+  write('luna_volume', String(value)); write('luna_music_volume', String(audio.volume));
+  $('volumeValue').textContent = Math.round(audio.volume * 100) + '%';
 }
 
 function resetAll() {
-  if (confirm('reset all luna settings to default?')) {
-    ['luna_theme','luna_cloak','luna_cursor','luna_panic','luna_volume','luna_recent','cosmos_recent','luna_changelog_v2'].forEach(k => localStorage.removeItem(k));
-    location.reload();
-  }
+  if (!confirm('Reset appearance and audio preferences?')) return;
+  const prefs = preferences(); for(const k of visualKeys) prefs[k]=true;
+  write('luna_personal_v1', JSON.stringify(prefs)); write('luna_cursor', 'true');
+  $('cursorToggle').checked = true; $('motionToggle').checked = true;
+  setTheme('christmas'); $('volumeSlider').value = 30; setVolume(30); refreshControls(); notify('Preferences reset.');
 }
+const prefs = preferences();
+$('cursorToggle').checked = prefs.cursor !== false;
+$('motionToggle').checked = prefs.motion !== false;
+const theme = read('luna_seasonal_theme', 'christmas') === 'classic' ? 'classic' : 'christmas';
+document.body.dataset.theme = theme; $('themeSelect').value = theme;
+const savedVolume = Number(read('luna_music_volume', Number(read('luna_volume', '30')) / 100));
+$('volumeSlider').value = Number.isFinite(savedVolume) ? Math.max(0, Math.min(100, savedVolume * 100)) : 30;
+audio.volume = Number($('volumeSlider').value) / 100;
+$('volumeValue').textContent = $('volumeSlider').value + '%';
 
-// Apply cloak on load
-setCloak(savedCloak);
-</script>
-
-<div id="pageTransition" style="position:fixed;inset:0;z-index:999999;background:#04040a;opacity:0;pointer-events:none;transition:opacity 0.25s ease;"></div>
-<script>
-// Page transitions
-document.querySelectorAll('a[href]').forEach(link => {
-  const href = link.getAttribute('href');
-  if (!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('javascript')) return;
-  link.addEventListener('click', e => {
-    e.preventDefault();
-    const o = document.getElementById('pageTransition');
-    o.style.opacity = '1'; o.style.pointerEvents = 'all';
-    setTimeout(() => { window.location.href = href; }, 250);
-  });
-});
-window.addEventListener('load', () => {
-  const o = document.getElementById('pageTransition');
-  if (o) { o.style.opacity = '0'; o.style.pointerEvents = 'none'; }
-});
-// Panic button
-document.addEventListener('keydown', e => {
-  if (e.key === 'F1' && localStorage.getItem('luna_panic') !== 'false') {
-    e.preventDefault();
-    window.location.href = 'https://google.com';
-  }
-});
+const visualKeys = ['cursor', 'motion', 'snow', 'decor', 'stars', 'trail', 'intro', 'quotes', 'transitions', 'updates'];
+function refreshControls(){const p=preferences(); for(const k of visualKeys){const el=$(k==='cursor'?'cursorToggle':k==='motion'?'motionToggle':'pref-'+k); if(el)el.checked=p[k]!==false;}}
+refreshControls();
 </script>
 </body>
 </html>

@@ -266,6 +266,10 @@ body[data-theme="classic"] .moon-ring,body[data-theme="classic"] .moon-ring2{opa
 <script>window.lunaOptions={};try{window.lunaOptions=JSON.parse(localStorage.getItem('luna_personal_v1')||'{}')||{};}catch(e){}</script><style>
 body.hide-snow #seasonCanvas,body.hide-snow #seasonalDecor,body.hide-stars #constellationCanvas,body.hide-decor .holiday-lights,body.hide-trail .cursor-trail{display:none!important}
 </style><style>#lunaSantaFlight{display:none;position:fixed;left:0;top:15vh;width:clamp(280px,44vw,570px);z-index:45;pointer-events:none;animation:lunaSantaCross 48s linear infinite;will-change:transform}#lunaSantaFlight svg{display:block;width:100%;height:auto;animation:lunaSantaBob 2.8s ease-in-out infinite}body[data-theme="christmas"]:not(.hide-decor):not(.luna-santa-off) #lunaSantaFlight{display:block}@keyframes lunaSantaCross{0%{transform:translate3d(-110%,8vh,0)}28%{transform:translate3d(110vw,-5vh,0)}49%{transform:translate3d(110vw,-5vh,0)}50%{transform:translate3d(110vw,37vh,0) scaleX(-1)}78%{transform:translate3d(-110%,12vh,0) scaleX(-1)}100%{transform:translate3d(-110%,12vh,0) scaleX(-1)}}@keyframes lunaSantaBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}.santa-legs{transform-box:fill-box;transform-origin:50% 0;animation:lunaDeerGallop .65s ease-in-out infinite alternate}@keyframes lunaDeerGallop{from{transform:skewX(-9deg)}to{transform:skewX(12deg)}}@media(prefers-reduced-motion:reduce){#lunaSantaFlight{display:none!important}}</style>
+
+<style>
+.football-feature{margin-top:22px;padding:20px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(125deg,var(--bg2),var(--surface2));max-width:560px;position:relative;overflow:hidden;text-align:left}.football-feature h2{font-size:clamp(20px,3vw,27px);color:var(--moon);margin:8px 0}.football-feature p{font-size:14px;line-height:1.6;color:var(--text);margin-bottom:14px}.football-kicker{font:10px 'Space Mono',monospace;letter-spacing:2px;color:var(--accent3)}.football-actions{display:flex;flex-wrap:wrap;gap:8px}.football-feature .btn-sec{color:var(--text)}@media(max-width:850px) and (min-width:601px){nav{padding:0 12px}.nav-links a{padding:6px 6px;font-size:12px}}
+</style>
 </head>
 <body data-theme="christmas">
 <div id="introScreen">
@@ -286,6 +290,7 @@ body.hide-snow #seasonCanvas,body.hide-snow #seasonalDecor,body.hide-stars #cons
     <div class="nav-links">
       <a href="index.html" class="active">home</a>
       <a href="singlefile.html">games</a>
+      <a href="custom-games.html">custom games</a>
       <a href="browse.html">browse</a>
       <a href="chat.html">chat</a>
       <a href="suggestions.html">suggestions</a>
@@ -309,6 +314,7 @@ body.hide-snow #seasonCanvas,body.hide-snow #seasonalDecor,body.hide-stars #cons
 <div class="nav-mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation" aria-hidden="true" style="display:none;">
   <a href="index.html" onclick="closeMobileMenu()">home</a>
   <a href="singlefile.html" onclick="closeMobileMenu()">games</a>
+  <a href="custom-games.html" onclick="closeMobileMenu()">custom games</a>
   <a href="browse.html" onclick="closeMobileMenu()">browse</a>
   <a href="chat.html" onclick="closeMobileMenu()">chat</a>
   <a href="suggestions.html" onclick="closeMobileMenu()">suggestions</a>
@@ -402,6 +408,17 @@ body.hide-snow #seasonCanvas,body.hide-snow #seasonalDecor,body.hide-stars #cons
       <a href="singlefile.html" class="btn-main">Browse games →</a>
       <button onclick="lunaSurprise()" class="btn-sec">Surprise me</button>
     </div>
+
+
+    <aside class="football-feature" aria-labelledby="football-title">
+      <div class="football-kicker">🏈 NEW ON LUNA / CUSTOM GAMES</div>
+      <h2 id="football-title">Love Retro Bowl? Try this.</h2>
+      <p>Take the field in Iowa Prep Football 27. Call plays, score touchdowns and experience Iowa high school football in 3D with the free demo.</p>
+      <div class="football-actions">
+        <a class="btn-main" href="https://iowaprepfb.com/demo">Play now →</a>
+        <a class="btn-sec" href="custom-games.html">Explore custom games</a>
+      </div>
+    </aside>
 
     <div style="display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-family:'Space Mono',monospace;font-size:11px;color:#606880;letter-spacing:1px;">
       <div style="width:5px;height:5px;border-radius:50%;background:#7090ff;animation:blink 2s ease-in-out infinite;"></div>
